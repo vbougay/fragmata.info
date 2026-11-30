@@ -4670,3 +4670,26 @@ Gap vs last year: +25.0pp.
 
 🔗 https://fragmata.info
 ```
+
+---
+
+## 2026-11-30
+📰 Major update (Monday): 34.6% (100.60 MCM), -0.19 MCM since Thursday, -0.45 MCM on the week; 3-day inflow 0.19 MCM; Achna 10.9%, Arminou 76.8% new season high; heavy rain and Troodos snow reported.
+
+### Telegram
+Sent: message_id=455, chat_id=151413643, at=2026-11-30T10:33:50Z
+```
+📰 Cyprus Dams — November 30
+
+Monday bulletin, covering the weekend: total storage 34.6% (100.60 MCM) — down 0.19 MCM from Thursday's 100.79 MCM and 0.45 MCM below last Monday's 101.05 MCM (Nov 23), the slow drawdown continuing. Inflow over the last three days was 0.19 MCM: Kouris 0.113, Dipotamos 0.029, Kalavasos 0.020. Season inflow: 3.85 MCM (November so far: 1.56 MCM). Heavy rain and snow on Troodos were reported today, so the next bulletins are the ones to watch. Gap over last year: +25.0pp. Arminou→Kouris transfer unchanged at zero.
+
+• Achna 10.9% (+0.8pp since Thursday) — 0.74 MCM, +1.3pp on the week, still rising with no recorded inflow
+• Arminou 76.8% — 3.30 MCM, another season high
+• Kouris 35.8% — 41.19 MCM, −0.24 MCM on the week
+• Asprokremmos 34.5% — 18.05 MCM, slightly lower
+• Kalopanagiotis 100% — still the only dam overflowing
+
+Gap vs last year: +25.0pp.
+
+🔗 https://fragmata.info
+```

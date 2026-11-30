@@ -385,5 +385,28 @@ export const WEEKLY_BULLETINS: WeeklyBulletin[] = [
       "kissonerga": 9964,
       "limassol-port": 9667
     }
+  },
+  {
+    "edition": "2026-11-30",
+    "weekEnding": "2026-11-30",
+    "damInflow": 0.317,
+    "damOutflow": 0.863,
+    "treatment": {
+      "tersefanou": 19684,
+      "kornos": 17665,
+      "limassol": 10686,
+      "asprokremmos": 17329,
+      "kannaviou": 4814
+    },
+    "desalination": {
+      "dhekelia": 54512,
+      "vasilikos": 57048,
+      "episkopi": 36897,
+      "larnaca": 46387,
+      "paphos": 20608,
+      "moni": 12940,
+      "kissonerga": 9473,
+      "limassol-port": 9636
+    }
   }
 ];
