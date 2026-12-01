@@ -39,6 +39,27 @@ export const ARTICLES: ArticleMeta[] = [
     },
   },
   {
+    slug: '2026-12-01-november-2026-in-numbers',
+    date: '2026-12-01',
+    dataSetId: '30-NOV-2026',
+    author: 'Vladimir Bugay',
+    externalUrl: {
+      en: 'https://kairika.info/articles/november-2026-in-numbers',
+      el: 'https://kairika.info/el/articles/november-2026-in-numbers',
+      ru: 'https://kairika.info/ru/articles/november-2026-in-numbers',
+    },
+    title: {
+      en: "November 2026 in numbers: the last day didn't disappoint",
+      el: 'Ο Νοέμβριος 2026 σε αριθμούς: η τελευταία μέρα δεν μας απογοήτευσε',
+      ru: 'Ноябрь 2026 в цифрах: последний день не подвёл',
+    },
+    description: {
+      en: "November 2026 was dry for 29 days. Then storm Argos brought more than half the month's rain on the 30th, the season's first snow on Troodos, and the month's busiest lightning.",
+      el: 'Ο Νοέμβριος 2026 ήταν ξερός για 29 μέρες. Στις 30 η κακοκαιρία Argos έφερε πάνω από το μισό της βροχής του μήνα, τα πρώτα χιόνια στο Τρόοδος και τις περισσότερες αστραπές του μήνα.',
+      ru: '29 дней ноябрь 2026 года был сухим. А 30-го шторм Argos принёс больше половины месячных осадков, первый снег на Троодосе и самые частые молнии за месяц.',
+    },
+  },
+  {
     slug: '2026-11-01-october-2026-in-numbers',
     date: '2026-11-01',
     dataSetId: '30-OCT-2026',

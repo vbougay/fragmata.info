@@ -52,7 +52,7 @@ So the soil does not carry a multi-year debt. Every autumn it has to be filled a
 
 ### Where the ground is now
 
-At 20 November the island's top metre was the third wettest for the date in forty years, and the layer from 28 to 100 cm, the slow one, was the wettest on record. That is the legacy of an unusually wet October. But the top layers dried back through a dry November, and about 120 mm of model rain had fallen since 1 October, short of the 168 mm a typical season needs. Expect modest yields until the next storms close that gap. We now follow it day by day on our [soil moisture page](/soil/).
+At 20 November the island's top metre was the third wettest for the date in forty years, and the layer from 28 to 100 cm, the slow one, was the wettest on record. That is the legacy of an unusually wet October. But the top layers dried back through a [dry November](https://kairika.info/articles/november-2026-in-numbers), and about 120 mm of model rain had fallen since 1 October, short of the 168 mm a typical season needs. Expect modest yields until the next storms close that gap. We now follow it day by day on our [soil moisture page](/soil/).
 
 ### What the soil cannot tell us
 
