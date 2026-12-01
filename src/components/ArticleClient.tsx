@@ -54,6 +54,12 @@ const OverflowMap = dynamic(() => import("@/components/ArticleYearReviewCharts")
 const WaterFlowChart = dynamic(() => import("@/components/ArticleWaterCharts").then(m => m.WaterFlowChart));
 const WeeklyMixChart = dynamic(() => import("@/components/ArticleWaterCharts").then(m => m.WeeklyMixChart));
 const YearlySupplyChart = dynamic(() => import("@/components/ArticleWaterCharts").then(m => m.YearlySupplyChart));
+const SoilTwoStormsChart = dynamic(() => import("@/components/ArticleSoilCharts").then(m => m.TwoStormsChart));
+const SoilStormChart = dynamic(() => import("@/components/ArticleSoilCharts").then(m => m.StormGlassesChart));
+const SoilFrontChart = dynamic(() => import("@/components/ArticleSoilCharts").then(m => m.WettingFrontChart));
+const SoilYieldChart = dynamic(() => import("@/components/ArticleSoilCharts").then(m => m.WetnessYieldChart));
+const SoilWetUpChart = dynamic(() => import("@/components/ArticleSoilCharts").then(m => m.WetUpChart));
+const SoilResetChart = dynamic(() => import("@/components/ArticleSoilCharts").then(m => m.SpongeResetChart));
 
 // --- Chart embed parsing ---
 
@@ -167,6 +173,12 @@ function ArticleChartEmbed({ embed, dataSetId }: { embed: ChartEmbed; dataSetId:
         {type === "yir-map" && <OverflowMap />}
         {/* Water ins-and-outs article figures */}
         {type === "water-flow" && <WaterFlowChart />}
+        {type === "soil-two-storms" && <SoilTwoStormsChart />}
+        {type === "soil-storms" && <SoilStormChart />}
+        {type === "soil-front" && <SoilFrontChart />}
+        {type === "soil-yield" && <SoilYieldChart />}
+        {type === "soil-wet-up" && <SoilWetUpChart />}
+        {type === "soil-reset" && <SoilResetChart />}
         {type === "desal-weekly" && <WeeklyMixChart upTo={attrs.upTo} />}
         {type === "desal-yearly" && <YearlySupplyChart through={attrs.through ? +attrs.through : undefined} />}
       </DataProvider>

@@ -19,6 +19,26 @@ export interface ArticleMeta {
 
 export const ARTICLES: ArticleMeta[] = [
   {
+    // DRAFT: hidden until reviewed; English only so far. Dated 8 Dec so soil data
+    // to about 2 Dec (6-day lag) is in before "Where the ground is now" is refreshed.
+    // dataSetId and that section's figures still need updating then.
+    slug: '2026-12-08-the-sponge',
+    date: '2026-12-08',
+    dataSetId: '26-NOV-2026',
+    author: 'Vladimir Bugay',
+    hidden: true,
+    title: {
+      en: 'The sponge: why the first rains of the season do not reach the dams',
+      el: 'Το σφουγγάρι: γιατί οι πρώτες βροχές της περιόδου δεν φτάνουν στα φράγματα',
+      ru: 'Губка: почему первые дожди сезона не доходят до дамб',
+    },
+    description: {
+      en: 'Forty years of modelled soil moisture show why storms early in the season barely move the dams, how much rain the ground takes first, and why that resets every summer.',
+      el: 'Σαράντα χρόνια μοντελοποιημένης υγρασίας εδάφους δείχνουν γιατί οι πρώτες καταιγίδες της περιόδου σχεδόν δεν αγγίζουν τα φράγματα, πόση βροχή παίρνει πρώτα το έδαφος και γιατί αυτό μηδενίζεται κάθε καλοκαίρι.',
+      ru: 'Сорок лет модельных данных о влажности почвы показывают, почему первые штормы сезона почти не меняют уровень в дамбах, сколько дождя сначала забирает земля и почему каждое лето всё начинается заново.',
+    },
+  },
+  {
     slug: '2026-11-01-october-2026-in-numbers',
     date: '2026-11-01',
     dataSetId: '30-OCT-2026',

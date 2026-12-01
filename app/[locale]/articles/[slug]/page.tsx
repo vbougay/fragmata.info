@@ -78,6 +78,8 @@ export async function generateMetadata({
   return {
     title,
     description,
+    // Hidden articles are drafts: reachable by URL for review, never indexed.
+    ...(article.hidden ? { robots: { index: false, follow: false } } : {}),
     alternates: {
       canonical,
       languages: Object.fromEntries([
