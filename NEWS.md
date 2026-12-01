@@ -1,9 +1,10 @@
 # Cyprus Water Crisis — News Coverage
 
-Articles shown in the dashboard's news ticker (7 Oct 2026 — 30 Nov 2026). Generated from `src/utils/newsArticles.ts` by `.claude/skills/fetch-and-update/check-news.ts --write-news-md`; don't edit by hand.
+Articles shown in the dashboard's news ticker (7 Oct 2026 — 1 Dec 2026). Generated from `src/utils/newsArticles.ts` by `.claude/skills/fetch-and-update/check-news.ts --write-news-md`; don't edit by hand.
 
 ## English
 
+- [Heavy rain causes flooding in Larnaca](https://cyprus-mail.com/2026/12/01/heavy-rain-causes-flooding-in-larnaca) — Cyprus Mail, 1 Dec 2026 · weather
 - [MPs unanimously approve new water management law](https://cyprus-mail.com/2026/11/19/mps-unanimously-approve-new-water-management-law) — Cyprus Mail, 19 Nov 2026 · policy
 - [Mazotos Desalination Dispute Intensifies as Works Suspended](https://en.politis.com.cy/news/environment/1071084/mazotos-desalination-dispute-intensifies-as-works-suspended) — Politis, 19 Nov 2026 · desalination
 - [Mazotos residents reject compensation measures over desalination plant](https://cyprus-mail.com/2026/11/03/mazotos-residents-reject-compensation-measures-over-desalination-plant) — Cyprus Mail, 3 Nov 2026 · desalination
@@ -20,6 +21,7 @@ Articles shown in the dashboard's news ticker (7 Oct 2026 — 30 Nov 2026). Gene
 
 ## Greek
 
+- [Έντονες βροχοπτώσεις, χωρίς πλημμύρες στη Λεμεσό – Τί λέει ο ΕΟΑΛ](https://dialogos.com.cy/entones-vrochoptoseis-choris-plimmyres-sti-lemeso-ti-leei-o-eoal/) — Dialogos, 1 Dec 2026 · weather
 - [Εικόνες-βίντεο: Άσπρισε το Τρόοδος, κοκκίνισε η θάλασσα του Πρωταρά - Έντονες βροχοπτώσεις στο νησί](https://dialogos.com.cy/eikones-vinteo-asprise-to-troodos-kokkinise-i-thalassa-toy-protara-entones-vrochoptoseis-sto-nisi/) — Dialogos, 30 Nov 2026 · weather
 - [Οδηγοί προσοχή! Καταρρακτώδεις βροχές στο Ζύγι, περιορισμένη η ορατότητα](https://www.alphanews.live/cyprus/odigoi-prosochi-katarraktodeis-vroches-sto-zygi-periorismeni-i-oratotita/) — AlphaNews, 30 Nov 2026 · weather
 - [Καιρική αστάθεια: Πότε αναμένονται βροχές και πώς θα κινηθεί η θερμοκρασία μέχρι την Κυριακή](https://www.alphanews.live/cyprus/kairiki-astatheia-pote-anamenontai-vroches-kai-pos-tha-kinithei-i-thermokrasia-mechri-tin-kyriaki/) — AlphaNews, 26 Nov 2026 · weather
@@ -29,4 +31,3 @@ Articles shown in the dashboard's news ticker (7 Oct 2026 — 30 Nov 2026). Gene
 - [€200 εκατ. για το υδατικό – Τέσσερις νέες μονάδες αφαλάτωσης στον σχεδιασμό](https://dialogos.com.cy/e200-ekat-gia-to-ydatiko-tesseris-nees-monades-afalatosis-ston-schediasmo/) — Dialogos, 17 Nov 2026 · policy
 - [«Ξύπνησαν» νωρίς οι ποταμοί της Κύπρου: Αισιοδοξία για τις εισροές στα φράγματα - Τριπλάσιο νερό σε σχέση με πέρυσι](https://www.politis.com.cy/cyprus/perivallon/1060393/ksypnisan-noris-oi-potami-tis-kyproy-aisiodoksia-ghia-tis-eisroes-sta-fraghmata-triplasio-nero-se-skhesi-me-persi) — Πολίτης, 30 Oct 2026 · reservoirs
 - [Φράγματα: Από το 10,7% στο 35,1% η πληρότητα, πόσο νερό έφεραν οι τελευταίες βροχές](https://www.alphanews.live/cyprus/fragmata-apo-to-107-sto-351-i-plirotita-poso-nero-eferan-oi-teleftaies-vroches/) — AlphaNews, 30 Oct 2026 · reservoirs
-- [Αντιδράσεις στον Μαζωτό για τους σχεδιασμούς αφαλάτωσης – Ζητούν διαφάνεια και διαβούλευση](https://dialogos.com.cy/antidraseis-ston-mazoto-gia-toys-schediasmoys-afalatosis-zitoyn-diafaneia-kai-diavoyleysi/) — Dialogos, 20 Oct 2026 · desalination
