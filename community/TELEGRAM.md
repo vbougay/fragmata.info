@@ -4716,3 +4716,47 @@ Gap vs last year: +25.1pp.
 
 🔗 https://fragmata.info
 ```
+
+---
+
+## December 1 — Kairika: November 2026 in numbers (recap article)
+
+📰 Announcement from the sister project Kairika (kairika.info): the monthly recap **"November 2026 in numbers: the last day didn't disappoint"** (EN/EL/RU/DE, dated 1 Dec 2026), with share cards. Station data 1–30 November; lightning to 30 November (no data for 1, 19, 20 Nov).
+
+Full article: [kairika.info/articles/november-2026-in-numbers](https://kairika.info/articles/november-2026-in-numbers)
+Reddit: https://www.reddit.com/r/cyprus/s/qfVhZ2gcCW
+
+### Telegram
+Sent by Vlad, 2026-12-01. Public link: https://t.me/fragmatainfo/217 (message_id not captured; sent manually, not via the pipeline). Text below is the final draft; edits made while posting are not reflected. Suggested image was `card-lastday-en.png`.
+```
+🌧 November 2026: the last day didn't disappoint
+
+Twenty-nine dry days, then storm Argos. Kairika's November recap is out.
+
+🏜 Three weeks of almost nothing
+• 8–28 November: 1.8 mm in total across our stations, in 21 days
+• At 8 am on the 30th the month stood at 31% of normal (Met Department, provisional)
+
+⛈ Then one Monday
+• 30 November: every one of 51 stations got rain, 19.7 mm on average
+• That one day brought 53% of the month's rain, the biggest one-day share of any November since 2010
+• Faneromeni 54.8 mm, Larnaca Airport 48.2, Xyliatos 44.5 (its wettest November day on record)
+• About 9,800 lightning flashes within 25 km of the island, mostly over the sea
+
+❄️ First snow on Troodos
+• Chromio dropped to 0.3°C and the ski centre turned white on Monday night
+• More sleet or snow is forecast for the highest peaks on Thursday and Friday
+
+🧭 East wet, west dry
+• Frenaros (Paralimni/Protaras) 93 mm for the month, Polis 8.5
+• Lysos went from its wettest October to its driest November
+
+📊 So was November wet? Not really: about 70% of normal. But the season since 1 October is still above normal.
+
+🧽 And why the dams barely move after the first storms: Fragmata has measured the sponge under the Troodos over 40 years. That article is coming soon.
+
+Full article, with charts and the station map:
+https://kairika.info/articles/november-2026-in-numbers
+
+Contains modified EUMETSAT Meteosat data 2026.
+```
