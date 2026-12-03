@@ -17,6 +17,7 @@ export interface NewsArticle {
 
 export const newsArticles: NewsArticle[] = [
   // English
+  { title: 'MPs unconvinced by government explanations over Mazotos desalination plant', url: 'https://cyprus-mail.com/2026/12/02/mps-unconvinced-by-government-explanations-over-mazotos-desalination-plant', lang: 'en', source: 'Cyprus Mail', date: '2026-12-02', topic: 'desalination' },
   { title: 'Heavy rain causes flooding in Larnaca', url: 'https://cyprus-mail.com/2026/12/01/heavy-rain-causes-flooding-in-larnaca', lang: 'en', source: 'Cyprus Mail', date: '2026-12-01', topic: 'weather' },
   { title: 'MPs unanimously approve new water management law', url: 'https://cyprus-mail.com/2026/11/19/mps-unanimously-approve-new-water-management-law', lang: 'en', source: 'Cyprus Mail', date: '2026-11-19', topic: 'policy' },
   { title: 'Mazotos Desalination Dispute Intensifies as Works Suspended', url: 'https://en.politis.com.cy/news/environment/1071084/mazotos-desalination-dispute-intensifies-as-works-suspended', lang: 'en', source: 'Politis', date: '2026-11-19', topic: 'desalination' },
@@ -25,7 +26,6 @@ export const newsArticles: NewsArticle[] = [
   { title: 'Reservoir levels rise to 35.1% after rainfall', url: 'https://cyprus-mail.com/2026/10/30/reservoir-levels-rise-to-35-1-after-rainfall', lang: 'en', source: 'Cyprus Mail', date: '2026-10-30', topic: 'reservoirs' },
   { title: 'Cyprus Reservoir Levels Rise After Early Rainfall, but Water Concerns Remain', url: 'https://en.politis.com.cy/news/environment/1060401/cyprus-reservoir-levels-rise-after-early-rainfall-but-water-concerns-remain', lang: 'en', source: 'Politis', date: '2026-10-30', topic: 'reservoirs' },
   { title: 'Fire brigade responds to 78 calls in 24 hours, 13 flood related', url: 'https://cyprus-mail.com/2026/10/15/fire-brigade-responds-to-78-calls-in-24-hours-13-flood-related', lang: 'en', source: 'Cyprus Mail', date: '2026-10-15', topic: 'weather' },
-  { title: 'Agriculture ministry allocates €200m to irrigation projects', url: 'https://cyprus-mail.com/2026/10/07/agriculture-ministry-allocates-e200m-to-irrigation-projects', lang: 'en', source: 'Cyprus Mail', date: '2026-10-07', topic: 'policy' },
 
   // Greek
   { title: 'Εικόνες-βίντεο: Άσπρισε το Τρόοδος, κοκκίνισε η θάλασσα του Πρωταρά - Έντονες βροχοπτώσεις στο νησί', url: 'https://dialogos.com.cy/eikones-vinteo-asprise-to-troodos-kokkinise-i-thalassa-toy-protara-entones-vrochoptoseis-sto-nisi/', lang: 'el', source: 'Dialogos', date: '2026-11-30', topic: 'weather' },

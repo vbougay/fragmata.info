@@ -4760,3 +4760,27 @@ https://kairika.info/articles/november-2026-in-numbers
 
 Contains modified EUMETSAT Meteosat data 2026.
 ```
+
+---
+
+## December 2
+
+📰 Major update (Wednesday): 34.6% (100.75 MCM), +0.02 MCM since Tuesday; 24h inflow 0.12 MCM; Kouris 36.0%, Arminou 73.7%, transfer 0.18 MCM; gap +25.1pp.
+
+### Telegram
+Sent: message_id=466, chat_id=151413643, at=2026-12-03T05:23:24Z
+```
+📰 Cyprus Dams — December 2
+
+Wednesday bulletin: total storage 34.6% (100.75 MCM) — up 0.02 MCM from Tuesday's 100.73 MCM, so the post-storm rise is holding but fading. Inflow over the last 24 hours was 0.12 MCM (Tuesday: 0.24), led by Kouris 0.066, Arminou 0.029, Asprokremmos 0.009. Season inflow: 4.20 MCM (December so far: 0.12 MCM). Gap over last year: +25.1pp. Arminou→Kouris transfer at 0.18 MCM since October (0.08 yesterday).
+
+• Kouris 36.0% (+0.10 MCM) — 41.39 MCM, a second daily rise
+• Arminou 73.7% (−1.7pp) — 3.17 MCM, easing further as water goes to Kouris
+• Mavrokolympos 37.2% (+1.6pp) — 0.81 MCM, the biggest gain among the main dams
+• Achna 11.5% — unchanged, zero inflow all season
+• Kalopanagiotis 100% — still the only dam overflowing
+
+Gap vs last year: +25.1pp.
+
+🔗 https://fragmata.info
+```

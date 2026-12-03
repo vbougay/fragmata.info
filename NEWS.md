@@ -1,9 +1,10 @@
 # Cyprus Water Crisis — News Coverage
 
-Articles shown in the dashboard's news ticker (7 Oct 2026 — 1 Dec 2026). Generated from `src/utils/newsArticles.ts` by `.claude/skills/fetch-and-update/check-news.ts --write-news-md`; don't edit by hand.
+Articles shown in the dashboard's news ticker (13 Oct 2026 — 2 Dec 2026). Generated from `src/utils/newsArticles.ts` by `.claude/skills/fetch-and-update/check-news.ts --write-news-md`; don't edit by hand.
 
 ## English
 
+- [MPs unconvinced by government explanations over Mazotos desalination plant](https://cyprus-mail.com/2026/12/02/mps-unconvinced-by-government-explanations-over-mazotos-desalination-plant) — Cyprus Mail, 2 Dec 2026 · desalination
 - [Heavy rain causes flooding in Larnaca](https://cyprus-mail.com/2026/12/01/heavy-rain-causes-flooding-in-larnaca) — Cyprus Mail, 1 Dec 2026 · weather
 - [MPs unanimously approve new water management law](https://cyprus-mail.com/2026/11/19/mps-unanimously-approve-new-water-management-law) — Cyprus Mail, 19 Nov 2026 · policy
 - [Mazotos Desalination Dispute Intensifies as Works Suspended](https://en.politis.com.cy/news/environment/1071084/mazotos-desalination-dispute-intensifies-as-works-suspended) — Politis, 19 Nov 2026 · desalination
@@ -12,7 +13,6 @@ Articles shown in the dashboard's news ticker (7 Oct 2026 — 1 Dec 2026). Gener
 - [Reservoir levels rise to 35.1% after rainfall](https://cyprus-mail.com/2026/10/30/reservoir-levels-rise-to-35-1-after-rainfall) — Cyprus Mail, 30 Oct 2026 · reservoirs
 - [Cyprus Reservoir Levels Rise After Early Rainfall, but Water Concerns Remain](https://en.politis.com.cy/news/environment/1060401/cyprus-reservoir-levels-rise-after-early-rainfall-but-water-concerns-remain) — Politis, 30 Oct 2026 · reservoirs
 - [Fire brigade responds to 78 calls in 24 hours, 13 flood related](https://cyprus-mail.com/2026/10/15/fire-brigade-responds-to-78-calls-in-24-hours-13-flood-related) — Cyprus Mail, 15 Oct 2026 · weather
-- [Agriculture ministry allocates €200m to irrigation projects](https://cyprus-mail.com/2026/10/07/agriculture-ministry-allocates-e200m-to-irrigation-projects) — Cyprus Mail, 7 Oct 2026 · policy
 
 ## Russian
 
