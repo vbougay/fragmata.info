@@ -1,6 +1,6 @@
 # Cyprus Water Crisis — News Coverage
 
-Articles shown in the dashboard's news ticker (13 Oct 2026 — 2 Dec 2026). Generated from `src/utils/newsArticles.ts` by `.claude/skills/fetch-and-update/check-news.ts --write-news-md`; don't edit by hand.
+Articles shown in the dashboard's news ticker (13 Oct 2026 — 3 Dec 2026). Generated from `src/utils/newsArticles.ts` by `.claude/skills/fetch-and-update/check-news.ts --write-news-md`; don't edit by hand.
 
 ## English
 
@@ -21,6 +21,7 @@ Articles shown in the dashboard's news ticker (13 Oct 2026 — 2 Dec 2026). Gene
 
 ## Greek
 
+- [Καμπανάκι Κομισιόν για την Κύπρο: Πρωταθλήτρια στην υδατική στενότητα](https://dialogos.com.cy/kampanaki-komision-gia-tin-kypro-protathlitria-stin-ydatiki-stenotita/) — Dialogos, 3 Dec 2026 · policy
 - [Έντονες βροχοπτώσεις, χωρίς πλημμύρες στη Λεμεσό – Τί λέει ο ΕΟΑΛ](https://dialogos.com.cy/entones-vrochoptoseis-choris-plimmyres-sti-lemeso-ti-leei-o-eoal/) — Dialogos, 1 Dec 2026 · weather
 - [Εικόνες-βίντεο: Άσπρισε το Τρόοδος, κοκκίνισε η θάλασσα του Πρωταρά - Έντονες βροχοπτώσεις στο νησί](https://dialogos.com.cy/eikones-vinteo-asprise-to-troodos-kokkinise-i-thalassa-toy-protara-entones-vrochoptoseis-sto-nisi/) — Dialogos, 30 Nov 2026 · weather
 - [Οδηγοί προσοχή! Καταρρακτώδεις βροχές στο Ζύγι, περιορισμένη η ορατότητα](https://www.alphanews.live/cyprus/odigoi-prosochi-katarraktodeis-vroches-sto-zygi-periorismeni-i-oratotita/) — AlphaNews, 30 Nov 2026 · weather
@@ -28,6 +29,5 @@ Articles shown in the dashboard's news ticker (13 Oct 2026 — 2 Dec 2026). Gene
 - [Ηλιάνα Τόφα για μονάδα αφαλάτωσης στον Μαζωτό: Κανονικά συνεχίζονται οι εργασίες - Έγιναν όλες οι περιβαλλοντικές μελέτες](https://www.politis.com.cy/cyprus/perivallon/1071790/hliana-tofa-ghia-monada-afalatosis-ston-mazoto-kanonika-sinekhizontai-oi-erghasies-eghinan-oles-oi-perivallontikes-meletes-ikhitiko) — Πολίτης, 20 Nov 2026 · desalination
 - [Τέταρτη ημέρα έντασης στον Μαζωτό: Υπό αστυνομική περιφρούρηση οι εργασίες για την μονάδα αφαλάτωσης](https://www.alphanews.live/cyprus/tetarti-imera-entasis-ston-mazoto-ypo-astynomiki-perifrourisi-oi-ergasies-gia-tin-monada-afalatosis/) — AlphaNews, 19 Nov 2026 · desalination
 - [Ίδια τέλη νερού και τιμωρητικές χρεώσεις για υπερκατανάλωση: Τι αλλάζει με πρόταση του Υπουργείου Εσωτερικών](https://www.alphanews.live/cyprus/idia-teli-nerou-kai-timoritikes-chreoseis-gia-yperkatanalosi-ti-allazei-me-nomoschedio-tou-ypourgeiou-esoterikon/) — AlphaNews, 18 Nov 2026 · policy
-- [€200 εκατ. για το υδατικό – Τέσσερις νέες μονάδες αφαλάτωσης στον σχεδιασμό](https://dialogos.com.cy/e200-ekat-gia-to-ydatiko-tesseris-nees-monades-afalatosis-ston-schediasmo/) — Dialogos, 17 Nov 2026 · policy
 - [«Ξύπνησαν» νωρίς οι ποταμοί της Κύπρου: Αισιοδοξία για τις εισροές στα φράγματα - Τριπλάσιο νερό σε σχέση με πέρυσι](https://www.politis.com.cy/cyprus/perivallon/1060393/ksypnisan-noris-oi-potami-tis-kyproy-aisiodoksia-ghia-tis-eisroes-sta-fraghmata-triplasio-nero-se-skhesi-me-persi) — Πολίτης, 30 Oct 2026 · reservoirs
 - [Φράγματα: Από το 10,7% στο 35,1% η πληρότητα, πόσο νερό έφεραν οι τελευταίες βροχές](https://www.alphanews.live/cyprus/fragmata-apo-to-107-sto-351-i-plirotita-poso-nero-eferan-oi-teleftaies-vroches/) — AlphaNews, 30 Oct 2026 · reservoirs
