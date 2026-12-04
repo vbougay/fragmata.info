@@ -17,6 +17,7 @@ export interface NewsArticle {
 
 export const newsArticles: NewsArticle[] = [
   // English
+  { title: 'Desalination cannot be the sole solution to Cyprus’ water scarcity, Kokkinos warns', url: 'https://cyprus-mail.com/2026/12/04/desalination-cannot-be-the-sole-solution-to-cyprus-water-scarcity-kokkinos-warns', lang: 'en', source: 'Cyprus Mail', date: '2026-12-04', topic: 'desalination' },
   { title: 'MPs unconvinced by government explanations over Mazotos desalination plant', url: 'https://cyprus-mail.com/2026/12/02/mps-unconvinced-by-government-explanations-over-mazotos-desalination-plant', lang: 'en', source: 'Cyprus Mail', date: '2026-12-02', topic: 'desalination' },
   { title: 'Heavy rain causes flooding in Larnaca', url: 'https://cyprus-mail.com/2026/12/01/heavy-rain-causes-flooding-in-larnaca', lang: 'en', source: 'Cyprus Mail', date: '2026-12-01', topic: 'weather' },
   { title: 'MPs unanimously approve new water management law', url: 'https://cyprus-mail.com/2026/11/19/mps-unanimously-approve-new-water-management-law', lang: 'en', source: 'Cyprus Mail', date: '2026-11-19', topic: 'policy' },
