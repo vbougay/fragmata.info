@@ -64,6 +64,8 @@ routine at claude.ai/code/routines and update this variable.
 - **Network access → Custom**, keeping the default package-manager allowlist, plus:
   - `www.gov.cy` — without it the XLSX download fails with `403 host_not_allowed`
   - `fragmata.info` — the two internal endpoints
+  - `archive-api.open-meteo.com` — the soil moisture tracker refresh; without it that step
+    fails and the run carries on with the dam data
 
   WebFetch/WebSearch (news for the ticker) route through Anthropic's servers and need no
   allowlist entry.

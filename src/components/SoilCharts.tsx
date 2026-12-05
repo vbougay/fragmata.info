@@ -82,19 +82,19 @@ export function SeasonRangeChart() {
   const t = L({
     en: {
       title: `The ground is ${s.rank.top === 1 ? 'the wettest' : `the ${ordEn(s.rank.top)} wettest`} for the date in ${s.years} years`,
-      sub: `How much water the top metre of soil holds across the island, day by day from 1 October. The darker grey band is the middle half of the ${s.years} seasons since ${s.firstYear}/${String(s.firstYear + 1).slice(2)}; the paler band runs from the driest to the wettest. Blue is this season, to ${dayLabel(s.asOf, 'en')}; the dashed line is last season, when the rivers only began to run in January.`,
+      sub: `How much water the top metre of soil holds across the island, day by day from 1 October. The darker grey band is the middle half of the ${s.years} seasons since ${s.firstYear}/${String(s.firstYear + 1).slice(2)}; the paler band runs from the driest to the wettest. Blue is this season, to ${dayLabel(s.asOf, 'en')}; the dashed line is last season.`,
       range: 'Middle half of past seasons', ext: 'Driest to wettest', now: `This season, ${season(s.current.year)}`, last: `Last season, ${season(s.previous.year)}`,
       unit: 'm³/m³',
     },
     el: {
       title: `Το έδαφος είναι ${s.rank.top === 1 ? 'το πιο υγρό' : `${s.rank.top}ο πιο υγρό`} για την εποχή εδώ και ${s.years} χρόνια`,
-      sub: `Πόσο νερό κρατά το πρώτο μέτρο του εδάφους σε όλο το νησί, μέρα με τη μέρα από την 1η Οκτωβρίου. Η σκουρότερη γκρίζα ζώνη είναι το μεσαίο μισό των ${s.years} περιόδων από το ${s.firstYear}/${String(s.firstYear + 1).slice(2)}· η ανοιχτότερη εκτείνεται από την πιο ξερή ως την πιο υγρή. Μπλε η φετινή περίοδος, ως τις ${dayLabel(s.asOf, 'el')}· διακεκομμένη η περσινή, όταν τα ποτάμια άρχισαν να τρέχουν μόλις τον Ιανουάριο.`,
+      sub: `Πόσο νερό κρατά το πρώτο μέτρο του εδάφους σε όλο το νησί, μέρα με τη μέρα από την 1η Οκτωβρίου. Η σκουρότερη γκρίζα ζώνη είναι το μεσαίο μισό των ${s.years} περιόδων από το ${s.firstYear}/${String(s.firstYear + 1).slice(2)}· η ανοιχτότερη εκτείνεται από την πιο ξερή ως την πιο υγρή. Μπλε η φετινή περίοδος, ως τις ${dayLabel(s.asOf, 'el')}· διακεκομμένη η περσινή.`,
       range: 'Μεσαίο μισό προηγούμενων περιόδων', ext: 'Από την πιο ξερή ως την πιο υγρή', now: `Φετινή, ${season(s.current.year)}`, last: `Περσινή, ${season(s.previous.year)}`,
       unit: 'm³/m³',
     },
     ru: {
       title: `Почва — ${s.rank.top === 1 ? 'самая влажная' : `${s.rank.top}-я по влажности`} для этой даты за ${s.years} лет`,
-      sub: `Сколько воды держит верхний метр почвы по всему острову, день за днём с 1 октября. Тёмно-серая полоса — средняя половина ${s.years} сезонов с ${s.firstYear}/${String(s.firstYear + 1).slice(2)}; светлая — от самого сухого до самого влажного. Синяя — нынешний сезон, по ${dayLabel(s.asOf, 'ru')}; пунктир — прошлый, когда реки потекли только в январе.`,
+      sub: `Сколько воды держит верхний метр почвы по всему острову, день за днём с 1 октября. Тёмно-серая полоса — средняя половина ${s.years} сезонов с ${s.firstYear}/${String(s.firstYear + 1).slice(2)}; светлая — от самого сухого до самого влажного. Синяя — нынешний сезон, по ${dayLabel(s.asOf, 'ru')}; пунктир — прошлый.`,
       range: 'Средняя половина прошлых сезонов', ext: 'От самого сухого до самого влажного', now: `Этот сезон, ${season(s.current.year)}`, last: `Прошлый сезон, ${season(s.previous.year)}`,
       unit: 'м³/м³',
     },
@@ -178,10 +178,10 @@ export function RainToWetUpChart() {
     },
   }, language);
 
-  // Oct–Jan is where wetting up happens; later months only push the lines off the top.
-  const DAYS = 123;
+  // Oct–Jan is where wetting up happens; the axis only runs further once the season does.
+  const DAYS = Math.min(212, Math.max(123, lastI + 10));
   const W = 1000, H = 300, m = { t: 20, r: 70, b: 34, l: 50 };
-  const yMax = 300;
+  const yMax = Math.max(300, Math.ceil(now / 100) * 100);
   const x = (i: number) => m.l + (i / (DAYS - 1)) * (W - m.l - m.r);
   const y = (v: number) => (H - m.b) - (Math.min(v, yMax) / yMax) * (H - m.b - m.t);
   const line = (vs: (number | null)[]) => vs.slice(0, DAYS).map((v, i) => (v == null ? '' : `${i && vs[i - 1] != null ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`)).join(' ');
@@ -190,11 +190,11 @@ export function RainToWetUpChart() {
     <>
       <ChartFrame name="soil-rain-to-wet-up" title={t.title} subtitle={t.sub} source={`${L({ en: 'Rain: ERA5 model, island mean of six cells. Wetting-up range from the study.', el: 'Βροχή: μοντέλο ERA5, μέσος όρος έξι κελιών. Εύρος από τη μελέτη.', ru: 'Осадки: модель ERA5, среднее по шести ячейкам. Диапазон — из исследования.' }, language)} ${L(SOURCE, language)}`} height={H}
         legend={[{ color: ACCENT, label: t.now }, { color: LAST, label: t.last, dashed: true }, { color: 'rgba(154,160,168,0.45)', label: t.band }]}>
-        {[0, 100, 200, 300].map(v => (
+        {Array.from({ length: yMax / 100 + 1 }, (_, i) => i * 100).map(v => (
           <g key={v}><Grid x1={m.l} x2={W - m.r} y1={y(v)} y2={y(v)} /><AxisText x={m.l - 8} y={y(v) + 3} textAnchor="end">{v}</AxisText></g>
         ))}
         <AxisText x={m.l} y={m.t - 6}>mm</AxisText>
-        {monthTicks.slice(0, 4).map((d, i) => (
+        {monthTicks.filter(d => d < DAYS).map((d, i) => (
           <AxisText key={d} x={x(d)} y={H - m.b + 16}>{L(MONTHS_SHORT, language)[monthIdx[i]]}</AxisText>
         ))}
         <rect x={m.l} y={y(hi)} width={W - m.l - m.r} height={y(lo) - y(hi)} fill={MUTED} opacity={0.22} />

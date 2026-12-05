@@ -10,8 +10,7 @@
 import React from 'react';
 import { ChartFrame } from '@/components/ChartFrame';
 import { useLanguage } from '@/context/LanguageContext';
-import { STORMS_2025_26, YIELD_BY_WETNESS, WET_UP, WET_UP_MEDIAN_MM, WET_UP_IQR_MM } from '@/utils/soilMoistureData';
-import { SOIL_SEASON } from '@/utils/soilMoistureSeason';
+import { STORMS_2025_26, YIELD_BY_WETNESS, WET_UP, WET_UP_MEDIAN_MM, WET_UP_IQR_MM, ARTICLE_SEASON } from '@/utils/soilMoistureData';
 import { FRONT_2025_26 } from '@/utils/soilMoistureFront';
 import { L, ACCENT, SHALLOW, RAIN, MUTED, RECORD, fmt, season, dayLabel, SOURCE, AxisText, Note, Grid, useTip, MONTHS_SHORT } from '@/components/SoilCharts';
 
@@ -312,7 +311,7 @@ export function WetnessYieldChart({ now }: { now?: number }) {
 export function WetUpChart() {
   const { language } = useLanguage();
   const { show, hide, node } = useTip();
-  const s = SOIL_SEASON;
+  const s = { current: ARTICLE_SEASON };
   const rows = WET_UP.map(r => r.year === s.current.year ? { ...r, soFar: s.current.rainSoFar } : { ...r, soFar: null as number | null });
 
   const t = L({

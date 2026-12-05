@@ -18,6 +18,7 @@ You're an agent that updates data on https://cyprus-dams.bougay.com/ automatical
 - Download the latest XLSX data and save it to @data folder (filename format `DD-MMM-YYYYUK.xlsx`, e.g. `19-JUN-2026UK.xlsx`). Use Node to download the XLSX file (not Curl) and parse it. DON'T continue until you downloaded the latest data file
 - Create the new dataset folder `data/snapshots/DD-MMM-YYYY/` from the downloaded data (see **Dataset Folder Creation** below), then run `pnpm generate`.
 - Archive the weekly water bulletin workbook (see **Weekly water bulletin archive** below) — one command, run on every update.
+- Refresh the soil moisture tracker (see **Soil moisture tracker** below) — one command, run on every update.
 - Make sure that the app builds with the latest changes, commit them to Git and push to the origin
 - After push, send the latest community post to Telegram (see **Telegram delivery** below)
 - Exit once done
@@ -141,6 +142,27 @@ node .claude/skills/fetch-and-update/archive-water-bulletin.mjs
   Do not mention the weekly bulletin in the summary or community posts.
 - **Never let it block the update.** If it exits non-zero (gov.cy down, index changed),
   retry once, note the failure in your final message, and carry on with the dam data.
+
+## Soil moisture tracker
+
+The `/soil` page shows modelled soil moisture (ERA5-Land via Open-Meteo, about 6 days
+behind). Refresh it on every update:
+
+```bash
+node .claude/skills/fetch-and-update/update-soil.mjs
+```
+
+- Tracked and dependency-free, so it works in local and cloud runs alike (a cloud
+  environment needs `archive-api.open-meteo.com` allowed). `--dry-run` fetches and prints
+  the figures without writing.
+- It re-fetches the current season (1 October to 30 April) and rewrites
+  `src/utils/soilMoistureSeason.ts`. When a new season starts it also adds the finished one
+  to `data/soil/seasons.json`. Commit whatever changed together with the dataset. From May
+  to September it normally prints "unchanged".
+- **Never let it block the update.** If it exits non-zero, retry once, note the failure in
+  your final message and carry on; the page keeps its previous figures.
+- It is a model estimate on a 6-day lag. Don't quote its figures in the summary or
+  community posts, and don't edit the sponge article from it.
 
 ## Best Practices to Avoid Issues
 

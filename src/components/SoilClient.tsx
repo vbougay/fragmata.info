@@ -20,14 +20,16 @@ import { bandOf, BANDS, WET_UP_MEDIAN_MM, type BandKey } from '@/utils/soilMoist
 // The history (storms, yield by wetness, wet-up by season) lives in this article.
 const ARTICLE_SLUG = '2026-12-08-the-sponge';
 
+const ordinal = (n: number) => `${n}${[11, 12, 13].includes(n % 100) ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
+
 const TEXT = {
   en: {
     nav: 'Soil moisture',
     title: 'How wet is the ground in Cyprus?',
     intro: 'Early in the season rain soaks into the ground before rivers run, so the dams can stand still after a wet spell. This page tracks that sponge across the island: how much water the top metre of soil holds now, how that compares with the same date in the last 40 years, and how much more rain it usually takes before storms start to reach the dams.',
-    proto: 'Prototype. Figures are a fixed snapshot, not yet updated automatically.',
+    proto: 'Prototype. Updated along with the dam data.',
     topLabel: 'Top metre of soil',
-    topSub: (rank: number, n: number, d: string) => `${rank === 1 ? 'Wettest' : `${rank}${rank === 2 ? 'nd' : rank === 3 ? 'rd' : 'th'} wettest`} for ${d} in ${n} years`,
+    topSub: (rank: number, n: number, d: string) => `${rank === 1 ? 'Wettest' : `${ordinal(rank)} wettest`} for ${d} in ${n} years`,
     deepLabel: '28–100 cm layer',
     deepSub: (rank: number, n: number) => `${rank === 1 ? 'Wettest' : `${rank} of ${n}`} for the date in ${n} years. The slow layer: storms pay well once it fills.`,
     rainLabel: 'Rain since 1 October',
@@ -52,7 +54,7 @@ const TEXT = {
     nav: 'Υγρασία εδάφους',
     title: 'Πόσο υγρό είναι το έδαφος στην Κύπρο;',
     intro: 'Στην αρχή της περιόδου η βροχή απορροφάται από το έδαφος πριν τρέξουν τα ποτάμια, γι\u2019 αυτό τα φράγματα μπορεί να μένουν ακίνητα μετά από βροχές. Η σελίδα αυτή παρακολουθεί το σφουγγάρι σε όλο το νησί: πόσο νερό κρατά τώρα το πρώτο μέτρο του εδάφους, πώς συγκρίνεται με την ίδια ημερομηνία τα τελευταία 40 χρόνια και πόση βροχή χρειάζεται συνήθως ακόμη για να αρχίσουν οι καταιγίδες να φτάνουν στα φράγματα.',
-    proto: 'Πρωτότυπο. Τα στοιχεία είναι σταθερό στιγμιότυπο, χωρίς αυτόματη ενημέρωση ακόμη.',
+    proto: 'Πρωτότυπο. Ενημερώνεται μαζί με τα στοιχεία των φραγμάτων.',
     topLabel: 'Πρώτο μέτρο εδάφους',
     topSub: (rank: number, n: number, d: string) => `${rank === 1 ? 'Το πιο υγρό' : `${rank}ο από ${n}`} για τις ${d} σε ${n} χρόνια`,
     deepLabel: 'Στρώμα 28–100 cm',
@@ -79,7 +81,7 @@ const TEXT = {
     nav: 'Влажность почвы',
     title: 'Насколько влажна почва на Кипре?',
     intro: 'В начале сезона дождь впитывается в почву раньше, чем потекут реки, поэтому после дождей уровень в дамбах может не меняться. Эта страница следит за «губкой» по всему острову: сколько воды держит верхний метр почвы сейчас, как это соотносится с той же датой за последние 40 лет и сколько ещё дождя обычно нужно, чтобы штормы начали доходить до дамб.',
-    proto: 'Прототип. Цифры — фиксированный срез, автоматически пока не обновляются.',
+    proto: 'Прототип. Обновляется вместе с данными по дамбам.',
     topLabel: 'Верхний метр почвы',
     topSub: (rank: number, n: number, d: string) => `${rank === 1 ? 'Самая влажная' : `${rank}-я из ${n}`} на ${d} за ${n} лет`,
     deepLabel: 'Слой 28–100 см',
