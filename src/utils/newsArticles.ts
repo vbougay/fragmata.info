@@ -17,6 +17,7 @@ export interface NewsArticle {
 
 export const newsArticles: NewsArticle[] = [
   // English
+  { title: '500,000 water-saving kits delivered to households', url: 'https://cyprus-mail.com/2026/12/07/500000-water-saving-kits-delivered-to-households', lang: 'en', source: 'Cyprus Mail', date: '2026-12-07', topic: 'policy' },
   { title: 'Desalination cannot be the sole solution to Cyprus’ water scarcity, Kokkinos warns', url: 'https://cyprus-mail.com/2026/12/04/desalination-cannot-be-the-sole-solution-to-cyprus-water-scarcity-kokkinos-warns', lang: 'en', source: 'Cyprus Mail', date: '2026-12-04', topic: 'desalination' },
   { title: 'MPs unconvinced by government explanations over Mazotos desalination plant', url: 'https://cyprus-mail.com/2026/12/02/mps-unconvinced-by-government-explanations-over-mazotos-desalination-plant', lang: 'en', source: 'Cyprus Mail', date: '2026-12-02', topic: 'desalination' },
   { title: 'Heavy rain causes flooding in Larnaca', url: 'https://cyprus-mail.com/2026/12/01/heavy-rain-causes-flooding-in-larnaca', lang: 'en', source: 'Cyprus Mail', date: '2026-12-01', topic: 'weather' },
@@ -26,7 +27,6 @@ export const newsArticles: NewsArticle[] = [
   { title: 'Agriculture Ministry Budget Rises to €532m, With 43% Allocated to Water', url: 'https://en.politis.com.cy/news/environment/1061681/agriculture-ministry-budget-rises-to-eur532m-with-43-allocated-to-water', lang: 'en', source: 'Politis', date: '2026-11-02', topic: 'policy' },
   { title: 'Reservoir levels rise to 35.1% after rainfall', url: 'https://cyprus-mail.com/2026/10/30/reservoir-levels-rise-to-35-1-after-rainfall', lang: 'en', source: 'Cyprus Mail', date: '2026-10-30', topic: 'reservoirs' },
   { title: 'Cyprus Reservoir Levels Rise After Early Rainfall, but Water Concerns Remain', url: 'https://en.politis.com.cy/news/environment/1060401/cyprus-reservoir-levels-rise-after-early-rainfall-but-water-concerns-remain', lang: 'en', source: 'Politis', date: '2026-10-30', topic: 'reservoirs' },
-  { title: 'Fire brigade responds to 78 calls in 24 hours, 13 flood related', url: 'https://cyprus-mail.com/2026/10/15/fire-brigade-responds-to-78-calls-in-24-hours-13-flood-related', lang: 'en', source: 'Cyprus Mail', date: '2026-10-15', topic: 'weather' },
 
   // Greek
   { title: 'Καμπανάκι Κομισιόν για την Κύπρο: Πρωταθλήτρια στην υδατική στενότητα', url: 'https://dialogos.com.cy/kampanaki-komision-gia-tin-kypro-protathlitria-stin-ydatiki-stenotita/', lang: 'el', source: 'Dialogos', date: '2026-12-03', topic: 'policy' },

@@ -1,9 +1,10 @@
 # Cyprus Water Crisis — News Coverage
 
-Articles shown in the dashboard's news ticker (13 Oct 2026 — 4 Dec 2026). Generated from `src/utils/newsArticles.ts` by `.claude/skills/fetch-and-update/check-news.ts --write-news-md`; don't edit by hand.
+Articles shown in the dashboard's news ticker (13 Oct 2026 — 7 Dec 2026). Generated from `src/utils/newsArticles.ts` by `.claude/skills/fetch-and-update/check-news.ts --write-news-md`; don't edit by hand.
 
 ## English
 
+- [500,000 water-saving kits delivered to households](https://cyprus-mail.com/2026/12/07/500000-water-saving-kits-delivered-to-households) — Cyprus Mail, 7 Dec 2026 · policy
 - [Desalination cannot be the sole solution to Cyprus’ water scarcity, Kokkinos warns](https://cyprus-mail.com/2026/12/04/desalination-cannot-be-the-sole-solution-to-cyprus-water-scarcity-kokkinos-warns) — Cyprus Mail, 4 Dec 2026 · desalination
 - [MPs unconvinced by government explanations over Mazotos desalination plant](https://cyprus-mail.com/2026/12/02/mps-unconvinced-by-government-explanations-over-mazotos-desalination-plant) — Cyprus Mail, 2 Dec 2026 · desalination
 - [Heavy rain causes flooding in Larnaca](https://cyprus-mail.com/2026/12/01/heavy-rain-causes-flooding-in-larnaca) — Cyprus Mail, 1 Dec 2026 · weather
@@ -13,7 +14,6 @@ Articles shown in the dashboard's news ticker (13 Oct 2026 — 4 Dec 2026). Gene
 - [Agriculture Ministry Budget Rises to €532m, With 43% Allocated to Water](https://en.politis.com.cy/news/environment/1061681/agriculture-ministry-budget-rises-to-eur532m-with-43-allocated-to-water) — Politis, 2 Nov 2026 · policy
 - [Reservoir levels rise to 35.1% after rainfall](https://cyprus-mail.com/2026/10/30/reservoir-levels-rise-to-35-1-after-rainfall) — Cyprus Mail, 30 Oct 2026 · reservoirs
 - [Cyprus Reservoir Levels Rise After Early Rainfall, but Water Concerns Remain](https://en.politis.com.cy/news/environment/1060401/cyprus-reservoir-levels-rise-after-early-rainfall-but-water-concerns-remain) — Politis, 30 Oct 2026 · reservoirs
-- [Fire brigade responds to 78 calls in 24 hours, 13 flood related](https://cyprus-mail.com/2026/10/15/fire-brigade-responds-to-78-calls-in-24-hours-13-flood-related) — Cyprus Mail, 15 Oct 2026 · weather
 
 ## Russian
 
