@@ -38,6 +38,27 @@ export const ARTICLES: ArticleMeta[] = [
     },
   },
   {
+    slug: '2026-12-07-snow-in-cyprus',
+    date: '2026-12-07',
+    dataSetId: '07-DEC-2026',
+    author: 'Vladimir Bugay',
+    externalUrl: {
+      en: 'https://kairika.info/articles/snow-in-cyprus',
+      el: 'https://kairika.info/el/articles/snow-in-cyprus',
+      ru: 'https://kairika.info/ru/articles/snow-in-cyprus',
+    },
+    title: {
+      en: 'When Cyprus gets snow',
+      el: 'Πότε χιονίζει στην Κύπρο;',
+      ru: 'Когда на Кипре выпадает снег',
+    },
+    description: {
+      en: 'Chromio measured 18 cm on 7 December. A look at how snow builds on Troodos, how far down the mountain it can reach, and how late it can return.',
+      el: 'Στις 7 Δεκεμβρίου το χιόνι στο Χρώμιο έφτανε τα 18 εκατοστά. Ως ποια χωριά κατεβαίνει ο χιονιάς και πόσο αργά την άνοιξη μπορεί να επιστρέψει;',
+      ru: 'Утром 7 декабря на станции Хромио лежало 18 см снега. До каких деревень спускаются снегопады и как долго длится зима в Троодосе?',
+    },
+  },
+  {
     slug: '2026-12-01-november-2026-in-numbers',
     date: '2026-12-01',
     dataSetId: '30-NOV-2026',
