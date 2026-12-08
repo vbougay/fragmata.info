@@ -19,12 +19,11 @@ export interface ArticleMeta {
 
 export const ARTICLES: ArticleMeta[] = [
   {
-    // DRAFT: hidden until reviewed; English only so far. Dated 8 Dec so soil data
-    // to about 2 Dec (6-day lag) is in before "Where the ground is now" is refreshed.
-    // dataSetId and that section's figures still need updating then.
-    slug: '2026-12-08-the-sponge',
-    date: '2026-12-08',
-    dataSetId: '26-NOV-2026',
+    // DRAFT: hidden until reviewed. "Where the ground is now" and ARTICLE_SEASON run
+    // to 2 Dec; check for newer soil data just before publishing (about 6 days behind).
+    slug: '2026-12-13-the-sponge',
+    date: '2026-12-13',
+    dataSetId: '08-DEC-2026',
     author: 'Vladimir Bugay',
     hidden: true,
     title: {

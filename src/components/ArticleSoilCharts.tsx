@@ -27,27 +27,27 @@ export function TwoStormsChart() {
   const t = L({
     en: {
       title: `Same 10 mm of rain, ${Math.round(ratio)} times the water`,
-      sub: 'What every 10 mm of rain brought the 18 main dams in two storms of last winter. Byron fell on ground that was wet on top but dry underneath; the March storm fell on soil that was soaked to a metre down.',
+      sub: 'What every 10 mm of rain brought the 18 main dams in two storms of last winter. Byron fell on ground that had barely begun to wet; the March storm fell on soil that was soaked to a metre down.',
       rows: [
-        { label: 'Storm Byron', when: '5–11 December 2025', ground: 'ground dry underneath' },
+        { label: 'Storm Byron', when: '5–11 December 2025', ground: 'ground still dry' },
         { label: 'The March storm', when: '18–26 March 2026', ground: 'ground soaked' },
       ],
       unit: 'mln m³ per 10 mm', each: 'Each square is about 0.25 mln m³.',
     },
     el: {
       title: `Τα ίδια 10 mm βροχής, ${Math.round(ratio)} φορές περισσότερο νερό`,
-      sub: 'Τι έφερε κάθε 10 mm βροχής στα 18 κύρια φράγματα σε δύο καταιγίδες του περσινού χειμώνα. Ο Byron έπεσε σε έδαφος υγρό στην επιφάνεια αλλά ξερό από κάτω· η καταιγίδα του Μαρτίου σε έδαφος μουσκεμένο ως ένα μέτρο βάθος.',
+      sub: 'Τι έφερε κάθε 10 mm βροχής στα 18 κύρια φράγματα σε δύο καταιγίδες του περσινού χειμώνα. Ο Byron έπεσε σε έδαφος που μόλις είχε αρχίσει να υγραίνεται· η καταιγίδα του Μαρτίου σε έδαφος μουσκεμένο ως ένα μέτρο βάθος.',
       rows: [
-        { label: 'Καταιγίδα Byron', when: '5–11 Δεκεμβρίου 2025', ground: 'ξερό έδαφος από κάτω' },
+        { label: 'Καταιγίδα Byron', when: '5–11 Δεκεμβρίου 2025', ground: 'έδαφος ακόμη ξερό' },
         { label: 'Η καταιγίδα του Μαρτίου', when: '18–26 Μαρτίου 2026', ground: 'μουσκεμένο έδαφος' },
       ],
       unit: 'εκατ. κ.μ. ανά 10 mm', each: 'Κάθε τετράγωνο είναι περίπου 0.25 εκατ. κ.μ.',
     },
     ru: {
       title: `Те же 10 мм дождя — в ${Math.round(ratio)} раз больше воды`,
-      sub: 'Сколько воды приносили 18 основным дамбам каждые 10 мм осадков в двух штормах прошлой зимы. Байрон пришёлся на почву, влажную сверху, но сухую снизу; мартовский шторм — на почву, промокшую на метр вглубь.',
+      sub: 'Сколько воды приносили 18 основным дамбам каждые 10 мм осадков в двух штормах прошлой зимы. Байрон пришёлся на почву, которая только начала намокать; мартовский шторм — на почву, промокшую на метр вглубь.',
       rows: [
-        { label: 'Шторм Байрон', when: '5–11 декабря 2025', ground: 'почва сухая снизу' },
+        { label: 'Шторм Байрон', when: '5–11 декабря 2025', ground: 'почва ещё сухая' },
         { label: 'Мартовский шторм', when: '18–26 марта 2026', ground: 'почва промокла' },
       ],
       unit: 'млн м³ на 10 мм', each: 'Каждый квадрат — около 0.25 млн м³.',
@@ -65,14 +65,14 @@ export function TwoStormsChart() {
         const wet = i === 1;
         return (
           <g key={r.start}>
-            <text x={0} y={y + 20} className="fill-current text-[17px] font-semibold text-gray-900 dark:text-gray-100">{t.rows[i].label}</text>
-            <AxisText x={0} y={y + 40}>{t.rows[i].when} · {fmt(r.rainMm, 0)} mm</AxisText>
-            <text x={0} y={y + 58} className="fill-current text-[12px]" fill={wet ? ACCENT : SHALLOW} style={{ fill: wet ? ACCENT : SHALLOW }}>{t.rows[i].ground}</text>
+            <text x={0} y={y + 20} className="fill-current text-[21px] font-semibold text-gray-900 dark:text-gray-100">{t.rows[i].label}</text>
+            <AxisText x={0} y={y + 42}>{t.rows[i].when} · {fmt(r.rainMm, 0)} {language === 'ru' ? 'мм' : 'mm'}</AxisText>
+            <text x={0} y={y + 62} className="fill-current text-[16px]" fill={wet ? ACCENT : SHALLOW} style={{ fill: wet ? ACCENT : SHALLOW }}>{t.rows[i].ground}</text>
             {Array.from({ length: n }, (_, k) => (
               <rect key={k} x={m.l + k * (sq + gap)} y={y + 6} width={sq} height={sq} rx={6} fill={RAIN} opacity={wet ? 1 : 0.6} />
             ))}
-            <text x={m.l + n * (sq + gap) + 8} y={y + 28} className="fill-current text-[20px] font-semibold tabular-nums text-gray-900 dark:text-gray-100">{fmt(r.per10, 2)}</text>
-            <AxisText x={m.l + n * (sq + gap) + 8} y={y + 46}>{t.unit}</AxisText>
+            <text x={m.l + n * (sq + gap) + 8} y={y + 26} className="fill-current text-[24px] font-semibold tabular-nums text-gray-900 dark:text-gray-100">{fmt(r.per10, 2)}</text>
+            <AxisText x={m.l + n * (sq + gap) + 8} y={y + 48}>{t.unit}</AxisText>
           </g>
         );
       })}
@@ -108,7 +108,7 @@ export function StormGlassesChart() {
     },
   }, language);
 
-  const W = 1000, H = 420, m = { l: 40, r: 10 };
+  const W = 1000, H = 430, m = { l: 80, r: 2 };
   const col = (W - m.l - m.r) / st.length;
   const gT = 34, gH = 140, gW = 24;          // glasses
   const lo = 0.12, hi = 0.40;
@@ -121,8 +121,8 @@ export function StormGlassesChart() {
     <>
       <ChartFrame name="soil-storm-glasses" title={t.title} subtitle={t.sub} source={`${L(SOURCE, language)} ${L({ en: 'Inflow: Cyprus Water Development Department bulletins, 18 main dams.', el: 'Εισροή: δελτία Τμήματος Αναπτύξεως Υδάτων, 18 κύρια φράγματα.', ru: 'Приток: бюллетени Департамента водного развития, 18 основных дамб.' }, language)}`} height={H}
         legend={[{ color: SHALLOW, label: t.shallow }, { color: ACCENT, label: t.deep }, { color: RAIN, label: t.yield }]}>
-        <AxisText x={4} y={gT + 8}>{t.wet}</AxisText>
-        <AxisText x={4} y={gT + gH}>{t.dry}</AxisText>
+        <AxisText x={0} y={gT + 10}>{t.wet}</AxisText>
+        <AxisText x={0} y={gT + gH}>{t.dry}</AxisText>
         {[0, 1, 2, 3, 4, 5].map(v => (
           <g key={v}><Grid x1={m.l} x2={W - m.r} y1={base - by(v)} y2={base - by(v)} /><AxisText x={m.l - 6} y={base - by(v) + 3} textAnchor="end">{v}</AxisText></g>
         ))}
@@ -138,8 +138,8 @@ export function StormGlassesChart() {
                   <rect x={cx + dx - gW / 2 + 3} y={gT + gH - fill(v) + 1} width={gW - 6} height={fill(v) - 4} rx={3} fill={c} opacity={0.9} />
                 </g>
               ))}
-              <AxisText x={cx} y={gT + gH + 18} textAnchor="middle">{dayLabel(r.start, language)}</AxisText>
-              {r.name && <Note x={cx} y={gT + gH + 33} textAnchor="middle">{stormName(r.name, language)}</Note>}
+              <AxisText x={cx} y={gT + gH + 20} textAnchor="middle">{dayLabel(r.start, language)}</AxisText>
+              {r.name && <Note x={cx} y={gT + gH + 38} textAnchor="middle">{stormName(r.name, language)}</Note>}
               <rect x={cx - 13} y={base - by(r.per10)} width={26} height={Math.max(2, by(r.per10))} rx={3} fill={RAIN} opacity={r.per10 < 0.5 ? 0.55 : 1} />
               <Note x={cx} y={base - by(r.per10) - 6} textAnchor="middle">{fmt(r.per10, 1)}</Note>
             </g>
@@ -184,10 +184,10 @@ export function WettingFrontChart() {
     },
   }, language);
 
-  const W = 1000, m = { l: 70, r: 20 };
-  const rainT = 10, rainH = 50;
+  const W = 1000, m = { l: 106, r: 20 };
+  const rainT = 24, rainH = 50;
   const soilT = rainT + rainH + 10, soilH = 170;
-  const inT = soilT + soilH + 18, inH = 90;
+  const inT = soilT + soilH + 26, inH = 90;
   const H = inT + inH + 30;
   const dx = (W - m.l - m.r) / N;
   const x = (i: number) => m.l + i * dx;
@@ -210,7 +210,7 @@ export function WettingFrontChart() {
     <>
       <ChartFrame name="soil-wetting-front" title={t.title} subtitle={t.sub} source={`${L(SOURCE, language)} ${L({ en: 'Island mean of six cells. Inflow: Cyprus Water Development Department bulletins, 18 main dams, interpolated between bulletins.', el: 'Μέσος όρος έξι κελιών. Εισροή: δελτία Τμήματος Αναπτύξεως Υδάτων, 18 κύρια φράγματα, με παρεμβολή μεταξύ δελτίων.', ru: 'Среднее по шести ячейкам. Приток: бюллетени Департамента водного развития, 18 основных дамб, с интерполяцией между бюллетенями.' }, language)}`} height={H}>
         {/* rain */}
-        <AxisText x={m.l - 8} y={rainT + 10} textAnchor="end">{t.rain}</AxisText>
+        <AxisText x={m.l} y={rainT - 8}>{t.rain}</AxisText>
         {f.rain.map((v, i) => v > 0.5 && (
           <rect key={i} x={x(i)} y={rainT + rainH - (Math.min(v, rMax) / rMax) * rainH} width={Math.max(1, dx - 0.5)} height={(Math.min(v, rMax) / rMax) * rainH} fill={ACCENT} opacity={0.55} />
         ))}
@@ -224,7 +224,7 @@ export function WettingFrontChart() {
         ))}
         {[7, 28].map(cm => <line key={cm} x1={m.l} x2={W - m.r} y1={yDepth(cm)} y2={yDepth(cm)} stroke="white" strokeOpacity={0.5} strokeWidth={0.75} />)}
         <AxisText x={m.l - 8} y={yDepth(0) + 8} textAnchor="end">{t.surface}</AxisText>
-        <AxisText x={m.l - 8} y={yDepth(28) + 3} textAnchor="end">28 cm</AxisText>
+        <AxisText x={m.l - 8} y={yDepth(28) + 3} textAnchor="end">{language === 'ru' ? '28 см' : '28 cm'}</AxisText>
         <AxisText x={m.l - 8} y={yDepth(100)} textAnchor="end">{t.m1}</AxisText>
         {/* weekly inflow */}
         <AxisText x={m.l} y={inT - 6}>{t.inflow}</AxisText>
@@ -317,17 +317,17 @@ export function WetUpChart() {
   const t = L({
     en: {
       title: `Every autumn the ground takes about ${WET_UP_MEDIAN_MM} mm of rain before the rivers start to pay`,
-      sub: `Rain from 1 October until the island's top metre of soil first reached 0.24 m³/m³, the point where storms begin to yield well. Usually ${WET_UP_IQR_MM[0]}–${WET_UP_IQR_MM[1]} mm, a little less after a wet year and a little more after a dry one. In 2013/14 it never got there. This season: ${Math.round(s.current.rainSoFar)} mm so far.`,
+      sub: `Rain from 1 October until the island's top metre of soil first reached 0.24 m³/m³, the point where storms begin to yield well. Usually ${WET_UP_IQR_MM[0]}–${WET_UP_IQR_MM[1]} mm, a little less after a wet year and a little more after a dry one. In 2013/14 it never got there. This season: ${Math.round(s.current.rainSoFar)} mm to 2 December.`,
       past: 'Past seasons', last: 'Last season', now: 'This season so far', median: `Median, ${WET_UP_MEDIAN_MM} mm`, never: 'never reached', reached: 'reached', lastRain: 'previous season rain (official)',
     },
     el: {
       title: `Κάθε φθινόπωρο το έδαφος παίρνει περίπου ${WET_UP_MEDIAN_MM} mm βροχής πριν αρχίσουν να αποδίδουν τα ποτάμια`,
-      sub: `Βροχή από την 1η Οκτωβρίου μέχρι το πρώτο μέτρο του εδάφους να φτάσει για πρώτη φορά τα 0.24 m³/m³, το σημείο όπου οι καταιγίδες αρχίζουν να αποδίδουν. Συνήθως ${WET_UP_IQR_MM[0]}–${WET_UP_IQR_MM[1]} mm, λίγο λιγότερα μετά από υγρή χρονιά και λίγο περισσότερα μετά από ξερή. Το 2013/14 δεν έφτασε ποτέ. Φέτος: ${Math.round(s.current.rainSoFar)} mm ως τώρα.`,
+      sub: `Βροχή από την 1η Οκτωβρίου μέχρι το πρώτο μέτρο του εδάφους να φτάσει για πρώτη φορά τα 0.24 m³/m³, το σημείο όπου οι καταιγίδες αρχίζουν να αποδίδουν. Συνήθως ${WET_UP_IQR_MM[0]}–${WET_UP_IQR_MM[1]} mm, λίγο λιγότερα μετά από υγρή χρονιά και λίγο περισσότερα μετά από ξερή. Το 2013/14 δεν έφτασε ποτέ. Φέτος: ${Math.round(s.current.rainSoFar)} mm ως τις 2 Δεκεμβρίου.`,
       past: 'Προηγούμενες περίοδοι', last: 'Περσινή', now: 'Φετινή ως τώρα', median: `Διάμεσος, ${WET_UP_MEDIAN_MM} mm`, never: 'δεν έφτασε', reached: 'έφτασε', lastRain: 'βροχή προηγ. περιόδου (επίσημη)',
     },
     ru: {
       title: `Каждую осень почва забирает около ${WET_UP_MEDIAN_MM} мм дождя, прежде чем реки начинают давать воду`,
-      sub: `Осадки с 1 октября до момента, когда верхний метр почвы острова впервые достиг 0.24 м³/м³ — с этого уровня штормы начинают давать хороший приток. Обычно ${WET_UP_IQR_MM[0]}–${WET_UP_IQR_MM[1]} мм, чуть меньше после влажного года и чуть больше после сухого. В 2013/14 этот уровень так и не был достигнут. В этом сезоне: пока ${Math.round(s.current.rainSoFar)} мм.`,
+      sub: `Осадки с 1 октября до момента, когда верхний метр почвы острова впервые достиг 0.24 м³/м³ — с этого уровня штормы начинают давать хороший приток. Обычно ${WET_UP_IQR_MM[0]}–${WET_UP_IQR_MM[1]} мм, чуть меньше после влажного года и чуть больше после сухого. В 2013/14 этот уровень так и не был достигнут. В этом сезоне: ${Math.round(s.current.rainSoFar)} мм по 2 декабря.`,
       past: 'Прошлые сезоны', last: 'Прошлый сезон', now: 'Этот сезон пока', median: `Медиана, ${WET_UP_MEDIAN_MM} мм`, never: 'не достигнуто', reached: 'достигнуто', lastRain: 'осадки прошлого сезона (офиц.)',
     },
   }, language);
@@ -344,7 +344,7 @@ export function WetUpChart() {
         {[0, 100, 200, 300].map(v => (
           <g key={v}><Grid x1={m.l} x2={W - m.r} y1={y(v)} y2={y(v)} /><AxisText x={m.l - 8} y={y(v) + 3} textAnchor="end">{v}</AxisText></g>
         ))}
-        <AxisText x={m.l} y={m.t - 8}>mm</AxisText>
+        <AxisText x={m.l} y={m.t - 8}>{language === 'ru' ? 'мм' : 'mm'}</AxisText>
         <rect x={m.l} y={y(WET_UP_IQR_MM[1])} width={W - m.l - m.r} height={y(WET_UP_IQR_MM[0]) - y(WET_UP_IQR_MM[1])} fill={RECORD} opacity={0.06} />
         {rows.map((r, i) => {
           const bx = m.l + i * bw + bw * 0.15, w = bw * 0.7;
@@ -359,7 +359,7 @@ export function WetUpChart() {
                 : <rect x={bx} y={y(v)} width={w} height={(H - m.b) - y(v)} rx={2}
                     fill={isNow ? ACCENT : isLast ? '#555b63' : MUTED} opacity={isNow || isLast ? 1 : 0.55}
                     strokeDasharray={isNow ? '3 2' : undefined} />}
-              {isNow && <Note x={bx + w / 2} y={y(v ?? 0) - 6} textAnchor="end">{Math.round(v ?? 0)} mm →</Note>}
+              {isNow && <Note x={bx + w} y={Math.min(y(v ?? 0), y(262)) - 6} textAnchor="end">{Math.round(v ?? 0)} {language === 'ru' ? 'мм' : 'mm'} ↓</Note>}
               {((r.year % 5 === 0 && s.current.year - r.year > 2) || isNow) &&<AxisText x={bx + w / 2} y={H - m.b + 16} textAnchor="middle" fontWeight={isNow ? 700 : 400}>{season(r.year)}</AxisText>}
             </g>
           );

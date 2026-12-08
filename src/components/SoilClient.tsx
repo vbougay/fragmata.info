@@ -18,7 +18,7 @@ import { SOIL_SEASON } from '@/utils/soilMoistureSeason';
 import { bandOf, BANDS, WET_UP_MEDIAN_MM, type BandKey } from '@/utils/soilMoistureData';
 
 // The history (storms, yield by wetness, wet-up by season) lives in this article.
-const ARTICLE_SLUG = '2026-12-08-the-sponge';
+const ARTICLE_SLUG = '2026-12-13-the-sponge';
 
 const ordinal = (n: number) => `${n}${[11, 12, 13].includes(n % 100) ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
 

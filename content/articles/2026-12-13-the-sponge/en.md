@@ -26,7 +26,7 @@ Each storm turns the top few centimetres blue within days. Getting the water a m
 
 ### Wet ground pays
 
-That was one winter. Across forty, the pattern holds.
+That was one winter. Across 38 of them, the pattern holds.
 
 {{chart:soil-yield}}
 
@@ -46,13 +46,17 @@ In October we wrote that after three dry years "the soil and the aquifers under 
 
 {{chart:soil-reset}}
 
-Whatever happened over the winter, the long Cyprus summer dries the top metre back to almost the same level. On 1 October it sits between 0.149 and 0.179 in every one of the last 38 years. Spring readings swing widely with the rain; autumn ones do not. A dry run does leave a mark, but a small one: after a dry season (under 400 mm) wetting up took about 181 mm, after a wet one (550 mm or more) about 150. And 2025/26, which started from the driest ground of all 38 years, wet up on exactly the median 168 mm.
+Whatever happened over the winter, the long Cyprus summer dries the top metre back to almost the same level. On 1 October it has stayed between 0.149 and 0.179 in every year since 1988. Spring readings swing widely with the rain; autumn ones do not. The winter before does leave a mark, but a small one: after a dry season (under 400 mm) wetting up took about 181 mm, after a wet one (550 mm or more) about 150. And 2025/26, which started from the driest ground of all those years, wet up on exactly the median 168 mm. This October sat at the other end: 0.179, the highest on record, after a wet winter and a stormy late summer.
 
 So the soil does not carry a multi-year debt. Every autumn it has to be filled again, about 170 mm worth, more or less regardless of what came before. The aquifers in the fractured Troodos rock are a different matter. They can hold water for years, and this model cannot see them at all.
 
 ### Where the ground is now
 
-At 20 November the island's top metre was the third wettest for the date in forty years, and the layer from 28 to 100 cm, the slow one, was the wettest on record. That is the legacy of an unusually wet October. But the top layers dried back through a [dry November](https://kairika.info/articles/november-2026-in-numbers), and about 120 mm of model rain had fallen since 1 October, short of the 168 mm a typical season needs. Expect modest yields until the next storms close that gap. We now follow it day by day on our [soil moisture page](/soil/).
+This season started ahead, and a wet October pushed it further. The dams noticed: October and November brought the 18 main dams 4.1 mln. m³, against 0.3 mln. m³ in the same two months last year. Then [November](https://kairika.info/articles/november-2026-in-numbers) stayed dry for most of its length and the upper soil drained back, until storm Argos arrived on 29–30 November.
+
+Argos gave us a first test. It fell on ground that was still not fully wet, with the top metre at about 0.22. From 26 November to 8 December the main dams took in about 1.3 mln. m³, against some 29 mm of model rain: under 0.5 mln. m³ for every 10 mm. That is twice what Byron managed on dry ground, a small fraction of the March storm, and within the usual range for ground that wet, towards its low end. The figure is preliminary: water from Argos is still arriving.
+
+The storm also moved the ground. At 2 December the top metre read 0.234, the fourth wettest for the date in forty years, where a typical early December reads about 0.19. The layer from 28 to 100 cm, the slow one, was third wettest, down from first on 20 November. About 149 mm of model rain had fallen since 1 October. That is short of the 168 mm of a typical season, but after a winter as wet as the last one the ground has usually needed only about 150, and the top metre is now just under the 0.24 mark. The next good storm should show how ready it is. We follow it on our [soil moisture page](/soil/).
 
 ### What the soil cannot tell us
 
@@ -63,4 +67,4 @@ What the soil does is explain. When it rains in November and the dam figures do 
 ---
 
 *Author: Vladimir Bugay, Fragmata developer*
-*Data: soil moisture and rain are model estimates from ERA5-Land and ERA5 (Copernicus Climate Change Service; Muñoz Sabater 2019, doi:10.24381/cds.e2161bac) via [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0. Contains modified Copernicus Climate Change Service information 2026. "Top metre" is the depth-weighted mean of the 0–7, 7–28 and 28–100 cm layers, averaged over 15 grid cells in the upper reaches of the main rivers and weighted by dam capacity. Model rain is lower than gauge totals in some storms. Inflow: Cyprus Water Development Department daily bulletins for 2025/26 (18 main dams); before that, estimated from WDD storage records, which match official monthly inflow closely from December to April. The yield chart uses half-months with at least 10 mm of rain, December–April, 1988–2026. Ground conditions at 20 November 2026 are preliminary model data.*
+*Data: soil moisture and rain are model estimates from ERA5-Land and ERA5 (Copernicus Climate Change Service; Muñoz Sabater 2019, doi:10.24381/cds.e2161bac) via [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0. Contains modified Copernicus Climate Change Service information 2026. "Top metre" is the depth-weighted mean of the 0–7, 7–28 and 28–100 cm layers, averaged over 15 grid cells in the upper reaches of the main rivers and weighted by dam capacity. Model rain is lower than gauge totals in some storms. Inflow: Cyprus Water Development Department daily bulletins for 2025/26 (18 main dams); before that, estimated from WDD storage records, which match official monthly inflow closely from December to April. The yield chart uses half-months with at least 10 mm of rain, December–April, 1988–2026. Current conditions use the six-cell series behind our soil moisture page, scaled to the same index; they run to 2 December 2026 and are preliminary. The Argos figure is the change in the bulletins' total inflow since October, 26 November to 8 December.*

@@ -42,10 +42,10 @@ export const dayLabel = (iso: string, lang: string) => `${+iso.slice(8, 10)} ${L
 export const season = (y: number) => `${y}/${String(y + 1).slice(2)}`;
 
 export const AxisText = (p: React.SVGProps<SVGTextElement>) => (
-  <text {...p} className="fill-current text-[10px] tabular-nums text-gray-500 dark:text-gray-400" />
+  <text {...p} className="fill-current text-[15px] tabular-nums text-gray-500 dark:text-gray-400" />
 );
 export const Note = (p: React.SVGProps<SVGTextElement>) => (
-  <text {...p} className="fill-current text-[11px] font-medium tabular-nums text-gray-700 dark:text-gray-300" />
+  <text {...p} className="fill-current text-[16px] font-medium tabular-nums text-gray-700 dark:text-gray-300" />
 );
 export const Grid = (p: React.SVGProps<SVGLineElement>) => (
   <line {...p} className="stroke-current text-gray-200 dark:text-gray-700" strokeWidth={1} />

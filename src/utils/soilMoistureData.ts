@@ -102,7 +102,7 @@ export const WET_UP_IQR_MM: [number, number] = [155, 193];
  * the article's date). Fixed on purpose: the tracker's data moves with every update, the
  * article must not.
  */
-export const ARTICLE_SEASON = { year: 2026, rainSoFar: 119.6 };
+export const ARTICLE_SEASON = { year: 2026, rainSoFar: 148.6 }; // to 2 December 2026
 
 /** Bands for the "how wet is the ground" reading, from the yield table. */
 export const BANDS = [
