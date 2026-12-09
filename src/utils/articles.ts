@@ -38,6 +38,27 @@ export const ARTICLES: ArticleMeta[] = [
     },
   },
   {
+    slug: '2026-12-09-surviving-a-cyprus-winter',
+    date: '2026-12-09',
+    dataSetId: '09-DEC-2026',
+    author: 'Vladimir Bugay',
+    externalUrl: {
+      en: 'https://kairika.info/articles/surviving-a-cyprus-winter',
+      el: 'https://kairika.info/el/articles/surviving-a-cyprus-winter',
+      ru: 'https://kairika.info/ru/articles/surviving-a-cyprus-winter',
+    },
+    title: {
+      en: 'How to survive a Cyprus winter, one hour at a time',
+      el: 'Πώς βγαίνει ο κυπριακός χειμώνας, ώρα με την ώρα',
+      ru: 'Как пережить кипрскую зиму: по часу за раз',
+    },
+    description: {
+      en: 'In a typical winter Nicosia spends about 1,180 hours below 10°. How much of that is still ahead, when the worst is usually over, and how often it is any temperature you care to pick.',
+      el: 'Σε έναν τυπικό χειμώνα η Λευκωσία περνά περίπου 1.180 ώρες κάτω από τους 10°. Πόσες απομένουν, πότε συνήθως περνούν τα χειρότερα και πόσο συχνά κάνει όποια θερμοκρασία διαλέξετε.',
+      ru: 'В обычную зиму в Никосии набирается около 1180 часов холоднее 10°. Сколько из них ещё впереди, когда худшее обычно позади и как часто бывает любая выбранная вами температура.',
+    },
+  },
+  {
     slug: '2026-12-07-snow-in-cyprus',
     date: '2026-12-07',
     dataSetId: '07-DEC-2026',
