@@ -4856,3 +4856,28 @@ Gap vs last year: +25.4pp.
 
 🔗 https://fragmata.info
 \`\`\`
+
+---
+
+## December 9
+
+📰 Major update (Wednesday): 34.8% (101.30 MCM), +0.01 MCM since Tuesday; 24h inflow 0.07 MCM; Kouris 36.5%, Arminou 62.3%, Pomos +2.5pp; gap +25.4pp.
+
+### Telegram
+Sent: message_id=485, chat_id=151413643, at=2026-12-09T08:34:01Z
+\`\`\`
+📰 Cyprus Dams — December 9
+
+Wednesday bulletin: total storage 34.8% (101.30 MCM) — up 0.01 MCM from Tuesday's 101.29 MCM, a seventh straight rise but the post-storm trickle is now at a virtual standstill. Inflow over the last 24 hours was 0.07 MCM, led by Arminou 0.034, Kouris 0.023, Pomos 0.022. Season inflow: 5.02 MCM (December so far: 0.94 MCM). Gap over last year: +25.4pp. Arminou→Kouris transfer figure unchanged at 0.78 MCM since October.
+
+• Kouris 36.5% (+0.07 MCM) — 41.95 MCM, a seventh rise, helped by the transfer
+• Arminou 62.3% (−1.6pp) — 2.68 MCM, still draining towards Kouris
+• Pomos 64.4% (+2.5pp) — 0.55 MCM, the day's biggest gain among the main dams
+• Mavrokolympos 43.3% (+0.8pp) — 0.94 MCM, another small step up
+• Achna 16.1% (+0.3pp) — 1.10 MCM, still zero inflow all season
+• Kalopanagiotis 100% — still the only dam overflowing
+
+Gap vs last year: +25.4pp.
+
+🔗 https://fragmata.info
+\`\`\`
