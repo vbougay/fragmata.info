@@ -60,6 +60,7 @@ const SoilFrontChart = dynamic(() => import("@/components/ArticleSoilCharts").th
 const SoilYieldChart = dynamic(() => import("@/components/ArticleSoilCharts").then(m => m.WetnessYieldChart));
 const SoilWetUpChart = dynamic(() => import("@/components/ArticleSoilCharts").then(m => m.WetUpChart));
 const SoilResetChart = dynamic(() => import("@/components/ArticleSoilCharts").then(m => m.SpongeResetChart));
+const SoilVolumeChart = dynamic(() => import("@/components/ArticleSoilCharts").then(m => m.SpongeVolumeChart));
 
 // --- Chart embed parsing ---
 
@@ -179,6 +180,7 @@ function ArticleChartEmbed({ embed, dataSetId }: { embed: ChartEmbed; dataSetId:
         {type === "soil-yield" && <SoilYieldChart />}
         {type === "soil-wet-up" && <SoilWetUpChart />}
         {type === "soil-reset" && <SoilResetChart />}
+        {type === "soil-volume" && <SoilVolumeChart />}
         {type === "desal-weekly" && <WeeklyMixChart upTo={attrs.upTo} />}
         {type === "desal-yearly" && <YearlySupplyChart through={attrs.through ? +attrs.through : undefined} />}
       </DataProvider>

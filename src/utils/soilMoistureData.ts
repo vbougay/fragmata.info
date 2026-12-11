@@ -104,6 +104,23 @@ export const WET_UP_IQR_MM: [number, number] = [155, 193];
  */
 export const ARTICLE_SEASON = { year: 2026, rainTo024: 161, date024: '2026-12-04' };
 
+/**
+ * How big the sponge is, for the article's volume chart. Top-metre index: a typical
+ * 1 October reads about 0.16, the wet-up mark is 0.24 and the median winter peak is
+ * about 0.15 above the autumn low; 0.01 m³/m³ over 1 m = 10 mm. Spread over the
+ * whole island (9,251 km²) as a rough order of magnitude: the index describes the
+ * mountain catchments. Dams: the 21 on the site, capacity and inflow for 2025/26
+ * (bulletin of 30 September 2026).
+ */
+export const SPONGE = {
+  areaKm2: 9251,
+  wetUpRainMm: WET_UP_MEDIAN_MM,
+  wetUpStoredMm: 80,
+  peakStoredMm: 150,
+  damCapacity: 300,
+  damInflow2025_26: 123,
+};
+
 /** Bands for the "how wet is the ground" reading, from the yield table. */
 export const BANDS = [
   { key: 'dry', below: 0.22 },

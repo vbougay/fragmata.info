@@ -40,6 +40,16 @@ If wet ground is what matters, the natural question is how much rain it takes to
 
 We counted the rain from 1 October until the island's top metre first reached 0.24, roughly where storms start to pay. In a typical season it took about **168 mm**, and in half of all seasons between 155 and 193 mm. Last season took 168 mm exactly, reaching it on 1 January. In one season, 2013/14, the ground never got there at all.
 
+### How big is the sponge
+
+Each 0.01 on this scale is 10 mm of water in a metre of soil. Going from a typical 1 October (about 0.16) to 0.24, the ground stores about **80 mm**. The rest of the 168 mm goes back into the air, through evaporation and plants, while the ground is wetting. By its winter peak, usually in February, the top metre holds about 150 mm more than in autumn.
+
+A millimetre over a square kilometre is 1,000 m³. Spread over the whole island, that makes the sponge enormous.
+
+{{chart:soil-volume}}
+
+About **740 mln. m³** goes into the ground before storms start to pay: two and a half times what all the dams we follow can hold, and six times what reached them over the whole of last winter, which was a wet one. It is a rough sum, since our index describes the mountain catchments, not the lowlands. But the scale is the point: the dams only get what the ground lets go.
+
 ### The sponge resets every summer
 
 In October we wrote that after three dry years "the soil and the aquifers under the Troodos had to be recharged before the rivers could run". The soil model qualifies the first half of that sentence.

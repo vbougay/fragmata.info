@@ -10,7 +10,7 @@
 import React from 'react';
 import { ChartFrame } from '@/components/ChartFrame';
 import { useLanguage } from '@/context/LanguageContext';
-import { STORMS_2025_26, YIELD_BY_WETNESS, WET_UP, WET_UP_MEDIAN_MM, WET_UP_IQR_MM, ARTICLE_SEASON } from '@/utils/soilMoistureData';
+import { STORMS_2025_26, YIELD_BY_WETNESS, WET_UP, WET_UP_MEDIAN_MM, WET_UP_IQR_MM, ARTICLE_SEASON, SPONGE } from '@/utils/soilMoistureData';
 import { FRONT_2025_26 } from '@/utils/soilMoistureFront';
 import { L, ACCENT, SHALLOW, RAIN, MUTED, RECORD, fmt, season, dayLabel, SOURCE, AxisText, Note, Grid, useTip, MONTHS_SHORT } from '@/components/SoilCharts';
 
@@ -367,6 +367,103 @@ export function WetUpChart() {
       </ChartFrame>
       {node}
     </>
+  );
+}
+
+/* ================= 4b. How big the sponge is ================= */
+
+export function SpongeVolumeChart() {
+  const { language } = useLanguage();
+  const num = (v: number) => v.toLocaleString(language === 'el' ? 'el' : language === 'ru' ? 'ru' : 'en');
+  const vol = (mm: number) => Math.round(mm * SPONGE.areaKm2 / 1000 / 10) * 10; // mln m³
+  const rain = vol(SPONGE.wetUpRainMm), stored = vol(SPONGE.wetUpStoredMm), peak = vol(SPONGE.peakStoredMm);
+  const t = L({
+    en: {
+      title: `Before the rivers run, the ground takes in about ${fmt(stored / SPONGE.damCapacity, 1)} times what all the dams can hold`,
+      sub: `Water across the island's ${SPONGE.areaKm2.toLocaleString('en')} km², from a typical dry 1 October. A rough sum: the soil index describes the mountain catchments, not the lowlands, so read it as an order of magnitude.`,
+      rows: [
+        { label: 'Rain until the ground is wet', note: `${SPONGE.wetUpRainMm} mm` },
+        { label: 'Soil water at the winter peak', note: `about ${SPONGE.peakStoredMm} mm, usually February` },
+        { label: 'All the dams we follow, full', note: '21 dams' },
+        { label: 'What reached them in 2025/26', note: 'a wet winter' },
+      ],
+      kept: 'stays in the top metre', lost: 'back to the air', cap: 'capacity', inflow: 'inflow',
+      unit: 'mln. m³', each: 'Each square is 10 mln. m³.',
+    },
+    el: {
+      title: `Πριν τρέξουν τα ποτάμια, το έδαφος ρουφά περίπου ${fmt(stored / SPONGE.damCapacity, 1)} φορές όσα χωρούν όλα τα φράγματα`,
+      sub: `Νερό σε όλα τα ${SPONGE.areaKm2.toLocaleString('el')} km² του νησιού, από μια τυπική ξερή 1η Οκτωβρίου. Χοντρικός λογαριασμός: ο δείκτης περιγράφει τις ορεινές λεκάνες, όχι τα πεδινά, άρα δείχνει την τάξη μεγέθους.`,
+      rows: [
+        { label: 'Βροχή ώσπου να υγρανθεί το έδαφος', note: `${SPONGE.wetUpRainMm} mm` },
+        { label: 'Νερό στο έδαφος στο χειμερινό μέγιστο', note: `περίπου ${SPONGE.peakStoredMm} mm τον Φεβρουάριο` },
+        { label: 'Όλα τα φράγματα που παρακολουθούμε, γεμάτα', note: '21 φράγματα' },
+        { label: 'Όσα έφτασαν σε αυτά το 2025/26', note: 'ένας υγρός χειμώνας' },
+      ],
+      kept: 'μένει στο πρώτο μέτρο', lost: 'επιστρέφει στον αέρα', cap: 'χωρητικότητα', inflow: 'εισροή',
+      unit: 'εκατ. κ.μ.', each: 'Κάθε τετράγωνο είναι 10 εκατ. κ.μ.',
+    },
+    ru: {
+      title: `Прежде чем потекут реки, земля впитывает примерно в ${fmt(stored / SPONGE.damCapacity, 1)} раза больше, чем вмещают все дамбы`,
+      sub: `Вода на всех ${SPONGE.areaKm2.toLocaleString('ru')} км² острова, начиная с типичного сухого 1 октября. Оценка грубая: индекс почвы описывает горные водосборы, а не равнины, так что это порядок величины.`,
+      rows: [
+        { label: 'Дождь, пока земля не намокнет', note: `${SPONGE.wetUpRainMm} мм` },
+        { label: 'Вода в почве на зимнем пике', note: `около ${SPONGE.peakStoredMm} мм, обычно в феврале` },
+        { label: 'Все дамбы, за которыми мы следим, полные', note: '21 дамба' },
+        { label: 'Сколько пришло в них за 2025/26', note: 'влажная зима' },
+      ],
+      kept: 'остаётся в верхнем метре', lost: 'уходит обратно в воздух', cap: 'ёмкость', inflow: 'приток',
+      unit: 'млн. м³', each: 'Каждый квадрат — 10 млн. м³.',
+    },
+  }, language);
+
+  const UNIT = 10, PER_LINE = 40, sq = 14, gap = 3, step = sq + gap;
+  const W = 1000, m = { t: 8, l: 300 }, rowGap = 26;
+  type Seg = { n: number; fill: string; outline?: boolean; opacity?: number };
+  const rows: { segs: Seg[]; total: number; tag: string }[] = [
+    { segs: [{ n: Math.round(stored / UNIT), fill: ACCENT }, { n: Math.round((rain - stored) / UNIT), fill: MUTED, opacity: 0.45 }], total: rain, tag: `${num(stored)} ${t.kept} · ${num(rain - stored)} ${t.lost}` },
+    { segs: [{ n: Math.round(peak / UNIT), fill: ACCENT }], total: peak, tag: '' },
+    { segs: [{ n: Math.round(SPONGE.damCapacity / UNIT), fill: RAIN, outline: true }], total: SPONGE.damCapacity, tag: t.cap },
+    { segs: [{ n: Math.round(SPONGE.damInflow2025_26 / UNIT), fill: RAIN }], total: SPONGE.damInflow2025_26, tag: t.inflow },
+  ];
+  const wrap = (text: string, max = 24) => text.split(' ').reduce<string[]>((ls, w) => {
+    const last = ls[ls.length - 1];
+    if (last && (last + ' ' + w).length <= max) ls[ls.length - 1] = last + ' ' + w; else ls.push(w);
+    return ls;
+  }, []);
+  const labels = t.rows.map(row => wrap(row.label));
+  const heights = rows.map((r, i) => Math.max(labels[i].length * 22 + 30, Math.ceil(r.segs.reduce((a, s) => a + s.n, 0) / PER_LINE) * step + 30));
+  const H = m.t + heights.reduce((a, b) => a + b, 0) + rowGap * (rows.length - 1) + 24;
+  let y0 = m.t;
+
+  return (
+    <ChartFrame name="soil-volume" title={t.title} subtitle={t.sub} source={`${L(SOURCE, language)} ${L({ en: 'Dams: Cyprus Water Development Department.', el: 'Φράγματα: Τμήμα Αναπτύξεως Υδάτων.', ru: 'Дамбы: Департамент водного развития.' }, language)}`} height={H} minWidth={560}
+      legend={[{ color: ACCENT, label: t.kept }, { color: MUTED, label: t.lost }, { color: RAIN, label: `${t.cap} / ${t.inflow}` }]}>
+      {rows.map((r, i) => {
+        const y = y0; y0 += heights[i] + rowGap;
+        let k = 0;
+        const cells = r.segs.flatMap((s, si) => Array.from({ length: s.n }, () => {
+          const col = k % PER_LINE, line = Math.floor(k / PER_LINE); k++;
+          const x = m.l + col * step, yy = y + line * step;
+          return s.outline
+            ? <rect key={`${si}-${k}`} x={x + 0.75} y={yy + 0.75} width={sq - 1.5} height={sq - 1.5} rx={3} fill="none" stroke={s.fill} strokeWidth={1.5} />
+            : <rect key={`${si}-${k}`} x={x} y={yy} width={sq} height={sq} rx={3} fill={s.fill} opacity={s.opacity ?? 1} />;
+        }));
+        const lines = Math.ceil(k / PER_LINE);
+        return (
+          <g key={i}>
+            <text x={0} y={y + 14} className="fill-current text-[18px] font-semibold text-gray-900 dark:text-gray-100">
+              {labels[i].map((l, j) => <tspan key={j} x={0} dy={j ? 22 : 0}>{l}</tspan>)}
+            </text>
+            <AxisText x={0} y={y + 14 + labels[i].length * 22}>{t.rows[i].note}</AxisText>
+            {cells}
+            <text x={m.l} y={y + lines * step + 20} className="fill-current text-[18px] font-semibold tabular-nums text-gray-900 dark:text-gray-100">
+              {num(r.total)} {t.unit}{r.tag ? <tspan className="font-normal text-gray-500 dark:text-gray-400"> · {r.tag}</tspan> : null}
+            </text>
+          </g>
+        );
+      })}
+      <AxisText x={m.l} y={H - 4}>{t.each}</AxisText>
+    </ChartFrame>
   );
 }
 
