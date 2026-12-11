@@ -98,11 +98,11 @@ export const WET_UP_MEDIAN_MM = 168;
 export const WET_UP_IQR_MM: [number, number] = [155, 193];
 
 /**
- * The season in progress as the sponge article tells it (ERA5 rain since 1 October at
- * the article's date). Fixed on purpose: the tracker's data moves with every update, the
+ * This season's wet-up as the sponge article tells it: ERA5 rain from 1 October to the
+ * day the top metre first reached 0.24 (preliminary, six-cell series). Fixed on purpose: the tracker's data moves with every update, the
  * article must not.
  */
-export const ARTICLE_SEASON = { year: 2026, rainSoFar: 148.6 }; // to 2 December 2026
+export const ARTICLE_SEASON = { year: 2026, rainTo024: 161, date024: '2026-12-04' };
 
 /** Bands for the "how wet is the ground" reading, from the yield table. */
 export const BANDS = [

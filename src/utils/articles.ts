@@ -20,10 +20,10 @@ export interface ArticleMeta {
 export const ARTICLES: ArticleMeta[] = [
   {
     // DRAFT: hidden until reviewed. "Where the ground is now" and ARTICLE_SEASON run
-    // to 2 Dec; check for newer soil data just before publishing (about 6 days behind).
+    // to 5 Dec (inflow to 11 Dec); soil data is about 6 days behind.
     slug: '2026-12-13-the-sponge',
     date: '2026-12-13',
-    dataSetId: '08-DEC-2026',
+    dataSetId: '11-DEC-2026',
     author: 'Vladimir Bugay',
     hidden: true,
     title: {
@@ -33,8 +33,8 @@ export const ARTICLES: ArticleMeta[] = [
     },
     description: {
       en: 'Forty years of modelled soil moisture show why storms early in the season barely move the dams, how much rain the ground takes first, and why that resets every summer.',
-      el: 'Σαράντα χρόνια μοντελοποιημένης υγρασίας εδάφους δείχνουν γιατί οι πρώτες καταιγίδες της περιόδου σχεδόν δεν αγγίζουν τα φράγματα, πόση βροχή παίρνει πρώτα το έδαφος και γιατί αυτό μηδενίζεται κάθε καλοκαίρι.',
-      ru: 'Сорок лет модельных данных о влажности почвы показывают, почему первые штормы сезона почти не меняют уровень в дамбах, сколько дождя сначала забирает земля и почему каждое лето всё начинается заново.',
+      el: 'Σαράντα χρόνια μοντελοποιημένης υγρασίας εδάφους δείχνουν γιατί οι πρώτες καταιγίδες της περιόδου σχεδόν δεν αγγίζουν τα φράγματα, πόση βροχή παίρνει πρώτα το έδαφος και γιατί κάθε καλοκαίρι όλα ξαναρχίζουν από την αρχή.',
+      ru: 'Сорок лет модельных данных о влажности почвы показывают, почему первые дожди сезона почти не меняют уровень в дамбах, сколько дождя сначала забирает земля и почему каждое лето всё начинается заново.',
     },
   },
   {

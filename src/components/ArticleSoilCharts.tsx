@@ -32,7 +32,7 @@ export function TwoStormsChart() {
         { label: 'Storm Byron', when: '5–11 December 2025', ground: 'ground still dry' },
         { label: 'The March storm', when: '18–26 March 2026', ground: 'ground soaked' },
       ],
-      unit: 'mln m³ per 10 mm', each: 'Each square is about 0.25 mln m³.',
+      unit: 'mln. m³ per 10 mm', each: 'Each square is about 0.25 mln. m³.',
     },
     el: {
       title: `Τα ίδια 10 mm βροχής, ${Math.round(ratio)} φορές περισσότερο νερό`,
@@ -50,7 +50,7 @@ export function TwoStormsChart() {
         { label: 'Шторм Байрон', when: '5–11 декабря 2025', ground: 'почва ещё сухая' },
         { label: 'Мартовский шторм', when: '18–26 марта 2026', ground: 'почва промокла' },
       ],
-      unit: 'млн м³ на 10 мм', each: 'Каждый квадрат — около 0.25 млн м³.',
+      unit: 'млн. м³ на 10 мм', each: 'Каждый квадрат — около 0.25 млн. м³.',
     },
   }, language);
 
@@ -91,7 +91,7 @@ export function StormGlassesChart() {
     en: {
       title: 'Last winter the deeper soil had to fill before the dams did',
       sub: 'Each storm of 2025/26 as two glasses: how full the upper soil (7–28 cm) and the layer below it (28–100 cm) were the night before. Underneath, what the 18 main dams took in for every 10 mm of rain. By late December the upper glass had filled fast while the lower one had barely moved, and storms still brought little. Once the lower glass filled, the dams started to fill too.',
-      shallow: 'Upper soil, 7–28 cm', deep: 'Deeper soil, 28–100 cm', yield: 'Inflow per 10 mm of rain, mln m³', unit: 'mln m³',
+      shallow: 'Upper soil, 7–28 cm', deep: 'Deeper soil, 28–100 cm', yield: 'Inflow per 10 mm of rain, mln. m³', unit: 'mln. m³',
       rain: 'rain', inflow: 'inflow', topFull: 'top filling,', bottomEmpty: 'bottom empty', dry: 'dry', wet: 'soaked',
     },
     el: {
@@ -102,8 +102,8 @@ export function StormGlassesChart() {
     },
     ru: {
       title: 'Прошлой зимой глубокий слой почвы должен был наполниться раньше дамб',
-      sub: 'Каждый шторм 2025/26 — как два стакана: насколько были полны верхний слой почвы (7–28 см) и слой под ним (28–100 см) накануне. Внизу — сколько получили 18 основных дамб на каждые 10 мм осадков. К концу декабря верхний стакан быстро наполнялся, а нижний почти не изменился, и штормы приносили мало. Как только наполнился нижний, начали наполняться и дамбы.',
-      shallow: 'Верхний слой, 7–28 см', deep: 'Глубже, 28–100 см', yield: 'Приток на 10 мм осадков, млн м³', unit: 'млн м³',
+      sub: 'Каждый эпизод дождей 2025/26 — как два стакана: насколько были полны верхний слой почвы (7–28 см) и слой под ним (28–100 см) накануне. Внизу — сколько получили 18 основных дамб на каждые 10 мм осадков. К концу декабря верхний стакан быстро наполнился, а нижний почти не сдвинулся, и дожди приносили мало. Как только наполнился нижний, начали наполняться и дамбы.',
+      shallow: 'Верхний слой, 7–28 см', deep: 'Нижний слой, 28–100 см', yield: 'Приток на 10 мм осадков, млн. м³', unit: 'млн. м³',
       rain: 'осадки', inflow: 'приток', topFull: 'верх наполняется,', bottomEmpty: 'низ пуст', dry: 'сухо', wet: 'промокло',
     },
   }, language);
@@ -167,19 +167,19 @@ export function WettingFrontChart() {
     en: {
       title: 'Watch the water sink: last winter, day by day',
       sub: 'The soil from the surface down to one metre, every day from October 2025 to April 2026; the bluer, the wetter. Rain on top, the dams’ weekly inflow underneath. The wet colour reaches the top layers within days of each storm but takes until January to get a metre down, and the dams only respond once it has.',
-      rain: 'Rain, mm/day', inflow: 'Inflow to the main dams, mln m³ per week', dry: 'dry', wet: 'wet', depth: 'depth',
+      rain: 'Rain, mm/day', inflow: 'Inflow to the main dams, mln. m³ per week', dry: 'dry', wet: 'wet', depth: 'depth',
       surface: 'surface', m1: '1 m',
     },
     el: {
-      title: 'Δείτε το νερό να βουλιάζει: ο περσινός χειμώνας μέρα με τη μέρα',
+      title: 'Δείτε το νερό να κατεβαίνει στο έδαφος: ο περσινός χειμώνας μέρα με τη μέρα',
       sub: 'Το έδαφος από την επιφάνεια ως ένα μέτρο βάθος, κάθε μέρα από τον Οκτώβριο του 2025 ως τον Απρίλιο του 2026· όσο πιο μπλε, τόσο πιο υγρό. Πάνω η βροχή, κάτω η εβδομαδιαία εισροή στα φράγματα. Το υγρό χρώμα φτάνει στα πάνω στρώματα μέσα σε μέρες από κάθε καταιγίδα, αλλά χρειάζεται ως τον Ιανουάριο για να φτάσει ένα μέτρο κάτω, και τα φράγματα αντιδρούν μόνο τότε.',
       rain: 'Βροχή, mm/ημέρα', inflow: 'Εισροή στα κύρια φράγματα, εκατ. κ.μ. την εβδομάδα', dry: 'ξερό', wet: 'υγρό', depth: 'βάθος',
       surface: 'επιφάνεια', m1: '1 m',
     },
     ru: {
       title: 'Как вода уходит вглубь: прошлая зима день за днём',
-      sub: 'Почва от поверхности до глубины одного метра, каждый день с октября 2025 по апрель 2026; чем синее, тем влажнее. Сверху — осадки, внизу — недельный приток в дамбы. Влажный цвет доходит до верхних слоёв за несколько дней после каждого шторма, но до метра добирается только к январю — и только тогда откликаются дамбы.',
-      rain: 'Осадки, мм/сутки', inflow: 'Приток в основные дамбы, млн м³ в неделю', dry: 'сухо', wet: 'влажно', depth: 'глубина',
+      sub: 'Почва от поверхности до глубины одного метра, каждый день с октября 2025 по апрель 2026; чем синее, тем влажнее. Сверху — осадки, внизу — недельный приток в дамбы. Синий цвет доходит до верхних слоёв за несколько дней после каждого дождя, но до метра добирается только к январю — и только тогда откликаются дамбы.',
+      rain: 'Осадки, мм/сутки', inflow: 'Приток в основные дамбы, млн. м³ в неделю', dry: 'сухо', wet: 'влажно', depth: 'глубина',
       surface: 'поверхность', m1: '1 м',
     },
   }, language);
@@ -256,17 +256,17 @@ export function WetnessYieldChart({ now }: { now?: number }) {
     en: {
       title: 'Wet ground turns rain into inflow about ten times better than dry ground',
       sub: 'Inflow to the main dams per 10 mm of rain, by how wet the top metre was beforehand. Half-months with at least 10 mm, December to April, 1988–2026. The dot is the typical (median) case, the bar the middle half: the same wetness can still give very different storms. There is no switch, just a steady bend upward.',
-      median: 'Typical (median)', range: 'Middle half', unit: 'mln m³ per 10 mm', axis: 'Top metre before the rain, m³/m³', n: 'half-months', now: 'now',
+      median: 'Typical (median)', range: 'Middle half', unit: 'mln. m³ per 10 mm', axis: 'Top metre before the rain, m³/m³', n: 'half-months', now: 'now',
     },
     el: {
       title: 'Το υγρό έδαφος μετατρέπει τη βροχή σε εισροή περίπου δέκα φορές καλύτερα από το ξερό',
-      sub: 'Εισροή στα κύρια φράγματα ανά 10 mm βροχής, ανάλογα με το πόσο υγρό ήταν το πρώτο μέτρο του εδάφους. Δεκαπενθήμερα με τουλάχιστον 10 mm, Δεκέμβριος–Απρίλιος, 1988–2026. Η κουκκίδα είναι η τυπική (διάμεση) περίπτωση, η μπάρα το μεσαίο μισό: η ίδια υγρασία μπορεί να δώσει πολύ διαφορετικές καταιγίδες. Δεν υπάρχει διακόπτης, μόνο μια σταθερή καμπύλη προς τα πάνω.',
-      median: 'Τυπική (διάμεσος)', range: 'Μεσαίο μισό', unit: 'εκατ. κ.μ. ανά 10 mm', axis: 'Πρώτο μέτρο πριν τη βροχή, m³/m³', n: 'δεκαπενθήμερα', now: 'τώρα',
+      sub: 'Εισροή στα κύρια φράγματα ανά 10 mm βροχής, ανάλογα με το πόσο υγρό ήταν το πρώτο μέτρο του εδάφους. Δεκαπενθήμερα με τουλάχιστον 10 mm, Δεκέμβριος–Απρίλιος, 1988–2026. Η κουκκίδα είναι η τυπική (διάμεση) περίπτωση, η μπάρα το μεσαίο 50%: η ίδια υγρασία μπορεί να δώσει πολύ διαφορετικές καταιγίδες. Δεν υπάρχει διακόπτης, μόνο μια σταθερή καμπύλη προς τα πάνω.',
+      median: 'Τυπική (διάμεσος)', range: 'Μεσαίο 50%', unit: 'εκατ. κ.μ. ανά 10 mm', axis: 'Πρώτο μέτρο πριν τη βροχή, m³/m³', n: 'δεκαπενθήμερα', now: 'τώρα',
     },
     ru: {
       title: 'Влажная почва превращает дождь в приток примерно в десять раз лучше сухой',
-      sub: 'Приток в основные дамбы на 10 мм осадков в зависимости от влажности верхнего метра почвы. Полумесяцы с осадками от 10 мм, декабрь–апрель, 1988–2026. Точка — типичный случай (медиана), полоса — средняя половина: при одной и той же влажности штормы бывают очень разными. Порога нет, только плавный изгиб вверх.',
-      median: 'Типично (медиана)', range: 'Средняя половина', unit: 'млн м³ на 10 мм', axis: 'Верхний метр перед дождём, м³/м³', n: 'полумесяцев', now: 'сейчас',
+      sub: 'Приток в основные дамбы на 10 мм осадков в зависимости от влажности верхнего метра почвы. Половины месяцев с осадками от 10 мм, декабрь–апрель, 1988–2026. Точка — типичный случай (медиана), полоса — средние 50%: при одной и той же влажности дожди дают очень разный приток. Порога нет, только плавный изгиб вверх.',
+      median: 'Типично (медиана)', range: 'Средние 50%', unit: 'млн. м³ на 10 мм', axis: 'Верхний метр перед дождём, м³/м³', n: 'периодов', now: 'сейчас',
     },
   }, language);
 
@@ -312,23 +312,23 @@ export function WetUpChart() {
   const { language } = useLanguage();
   const { show, hide, node } = useTip();
   const s = { current: ARTICLE_SEASON };
-  const rows = WET_UP.map(r => r.year === s.current.year ? { ...r, soFar: s.current.rainSoFar } : { ...r, soFar: null as number | null });
+  const rows = WET_UP.map(r => r.year === s.current.year ? { ...r, ...s.current } : r);
 
   const t = L({
     en: {
       title: `Every autumn the ground takes about ${WET_UP_MEDIAN_MM} mm of rain before the rivers start to pay`,
-      sub: `Rain from 1 October until the island's top metre of soil first reached 0.24 m³/m³, the point where storms begin to yield well. Usually ${WET_UP_IQR_MM[0]}–${WET_UP_IQR_MM[1]} mm, a little less after a wet year and a little more after a dry one. In 2013/14 it never got there. This season: ${Math.round(s.current.rainSoFar)} mm to 2 December.`,
-      past: 'Past seasons', last: 'Last season', now: 'This season so far', median: `Median, ${WET_UP_MEDIAN_MM} mm`, never: 'never reached', reached: 'reached', lastRain: 'previous season rain (official)',
+      sub: `Rain from 1 October until the island's top metre of soil first reached 0.24 m³/m³, the point where storms begin to yield well. Usually ${WET_UP_IQR_MM[0]}–${WET_UP_IQR_MM[1]} mm, a little less after a wet year and a little more after a dry one. In 2013/14 it never got there. This season: ${s.current.rainTo024} mm, reached around 4 December (preliminary).`,
+      past: 'Past seasons', last: 'Last season', now: 'This season', median: `Median, ${WET_UP_MEDIAN_MM} mm`, never: 'never reached', reached: 'reached', lastRain: 'previous season rain (official)',
     },
     el: {
       title: `Κάθε φθινόπωρο το έδαφος παίρνει περίπου ${WET_UP_MEDIAN_MM} mm βροχής πριν αρχίσουν να αποδίδουν τα ποτάμια`,
-      sub: `Βροχή από την 1η Οκτωβρίου μέχρι το πρώτο μέτρο του εδάφους να φτάσει για πρώτη φορά τα 0.24 m³/m³, το σημείο όπου οι καταιγίδες αρχίζουν να αποδίδουν. Συνήθως ${WET_UP_IQR_MM[0]}–${WET_UP_IQR_MM[1]} mm, λίγο λιγότερα μετά από υγρή χρονιά και λίγο περισσότερα μετά από ξερή. Το 2013/14 δεν έφτασε ποτέ. Φέτος: ${Math.round(s.current.rainSoFar)} mm ως τις 2 Δεκεμβρίου.`,
-      past: 'Προηγούμενες περίοδοι', last: 'Περσινή', now: 'Φετινή ως τώρα', median: `Διάμεσος, ${WET_UP_MEDIAN_MM} mm`, never: 'δεν έφτασε', reached: 'έφτασε', lastRain: 'βροχή προηγ. περιόδου (επίσημη)',
+      sub: `Βροχή από την 1η Οκτωβρίου μέχρι να φτάσει για πρώτη φορά το πρώτο μέτρο του εδάφους τα 0.24 m³/m³, το σημείο όπου οι καταιγίδες αρχίζουν να αποδίδουν. Συνήθως ${WET_UP_IQR_MM[0]}–${WET_UP_IQR_MM[1]} mm, λίγο λιγότερα μετά από υγρή χρονιά και λίγο περισσότερα μετά από ξερή. Το 2013/14 δεν έφτασε ποτέ. Φέτος: ${s.current.rainTo024} mm, γύρω στις 4 Δεκεμβρίου (προκαταρκτικό).`,
+      past: 'Προηγούμενες περίοδοι', last: 'Περσινή', now: 'Φετινή', median: `Διάμεσος, ${WET_UP_MEDIAN_MM} mm`, never: 'δεν έφτασε', reached: 'έφτασε', lastRain: 'βροχή προηγ. περιόδου (επίσημη)',
     },
     ru: {
       title: `Каждую осень почва забирает около ${WET_UP_MEDIAN_MM} мм дождя, прежде чем реки начинают давать воду`,
-      sub: `Осадки с 1 октября до момента, когда верхний метр почвы острова впервые достиг 0.24 м³/м³ — с этого уровня штормы начинают давать хороший приток. Обычно ${WET_UP_IQR_MM[0]}–${WET_UP_IQR_MM[1]} мм, чуть меньше после влажного года и чуть больше после сухого. В 2013/14 этот уровень так и не был достигнут. В этом сезоне: ${Math.round(s.current.rainSoFar)} мм по 2 декабря.`,
-      past: 'Прошлые сезоны', last: 'Прошлый сезон', now: 'Этот сезон пока', median: `Медиана, ${WET_UP_MEDIAN_MM} мм`, never: 'не достигнуто', reached: 'достигнуто', lastRain: 'осадки прошлого сезона (офиц.)',
+      sub: `Осадки с 1 октября до момента, когда верхний метр почвы острова впервые достиг 0.24 м³/м³ — с этого уровня дожди начинают давать хороший приток. Обычно ${WET_UP_IQR_MM[0]}–${WET_UP_IQR_MM[1]} мм, чуть меньше после влажного года и чуть больше после сухого. В 2013/14 этот уровень так и не был достигнут. В этом сезоне: ${s.current.rainTo024} мм, около 4 декабря (предварительно).`,
+      past: 'Прошлые сезоны', last: 'Прошлый сезон', now: 'Этот сезон', median: `Медиана, ${WET_UP_MEDIAN_MM} мм`, never: 'не достигнуто', reached: 'достигнуто', lastRain: 'осадки прошлого сезона (офиц.)',
     },
   }, language);
 
@@ -349,17 +349,16 @@ export function WetUpChart() {
         {rows.map((r, i) => {
           const bx = m.l + i * bw + bw * 0.15, w = bw * 0.7;
           const isNow = r.year === s.current.year, isLast = r.year === lastYear;
-          const v = isNow ? r.soFar ?? 0 : r.rainTo024;
-          const tip = `<b>${season(r.year)}</b><br/>${v == null ? t.never : isNow ? `${Math.round(v)} mm` : `${v} mm, ${t.reached} ${dayLabel(r.date024!, language)}`}<br/>${t.lastRain}: ${Math.round(r.lastSeasonMm)} mm`;
+          const v = r.rainTo024;
+          const tip = `<b>${season(r.year)}</b><br/>${v == null ? t.never : `${v} mm, ${t.reached} ${dayLabel(r.date024!, language)}`}<br/>${t.lastRain}: ${Math.round(r.lastSeasonMm)} mm`;
           return (
             <g key={r.year} onMouseMove={e => show(e, tip)} onMouseLeave={hide}>
               <rect x={m.l + i * bw} y={m.t} width={bw} height={H - m.t - m.b} fill="transparent" />
               {v == null
                 ? <text x={bx + w / 2} y={H - m.b - 6} textAnchor="middle" className="fill-current text-[10px] text-gray-400">×</text>
                 : <rect x={bx} y={y(v)} width={w} height={(H - m.b) - y(v)} rx={2}
-                    fill={isNow ? ACCENT : isLast ? '#555b63' : MUTED} opacity={isNow || isLast ? 1 : 0.55}
-                    strokeDasharray={isNow ? '3 2' : undefined} />}
-              {isNow && <Note x={bx + w} y={Math.min(y(v ?? 0), y(262)) - 6} textAnchor="end">{Math.round(v ?? 0)} {language === 'ru' ? 'мм' : 'mm'} ↓</Note>}
+                    fill={isNow ? ACCENT : isLast ? '#555b63' : MUTED} opacity={isNow || isLast ? 1 : 0.55} />}
+              {isNow && <Note x={bx + w} y={Math.min(y(v ?? 0), y(262)) - 6} textAnchor="end">{v} {language === 'ru' ? 'мм' : 'mm'} ↓</Note>}
               {((r.year % 5 === 0 && s.current.year - r.year > 2) || isNow) &&<AxisText x={bx + w / 2} y={H - m.b + 16} textAnchor="middle" fontWeight={isNow ? 700 : 400}>{season(r.year)}</AxisText>}
             </g>
           );
@@ -384,8 +383,8 @@ export function SpongeResetChart() {
     },
     el: {
       title: 'Όποιος κι αν είναι ο χειμώνας, το μακρύ κυπριακό καλοκαίρι στεγνώνει το έδαφος στο ίδιο επίπεδο',
-      sub: 'Το πρώτο μέτρο του εδάφους την 1η Οκτωβρίου (πορτοκαλί) και την επόμενη 1η Μαΐου (μπλε). Οι ανοιξιάτικες τιμές ακολουθούν τη βροχή, αλλά ως το φθινόπωρο το έδαφος επιστρέφει σε μια στενή ζώνη (0.149–0.179), μετά από υγρούς και ξερούς χειμώνες. Μια σειρά ξερών χρόνων δεν αφήνει στο έδαφος βαθύτερη τρύπα· οι υδροφορείς από κάτω είναι άλλο θέμα, και αυτό το μοντέλο δεν τους βλέπει.',
-      oct: '1 Οκτωβρίου', may: '1 Μαΐου',
+      sub: 'Το πρώτο μέτρο του εδάφους την 1η Οκτωβρίου (πορτοκαλί) και την επόμενη 1η Μαΐου (μπλε). Οι ανοιξιάτικες τιμές ακολουθούν τη βροχή, αλλά ως το φθινόπωρο το έδαφος επιστρέφει σε μια στενή ζώνη (0.149–0.179), τόσο μετά από υγρούς όσο και μετά από ξερούς χειμώνες. Μια σειρά ξερών χρόνων δεν αφήνει στο έδαφος βαθύτερη τρύπα· οι υδροφορείς από κάτω είναι άλλο θέμα, και αυτό το μοντέλο δεν τους βλέπει.',
+      oct: '1η Οκτωβρίου', may: '1η Μαΐου',
     },
     ru: {
       title: 'Какой бы ни была зима, долгое кипрское лето высушивает почву до одного и того же уровня',
