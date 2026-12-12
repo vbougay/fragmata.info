@@ -19,13 +19,10 @@ export interface ArticleMeta {
 
 export const ARTICLES: ArticleMeta[] = [
   {
-    // DRAFT: hidden until reviewed. "Where the ground is now" and ARTICLE_SEASON run
-    // to 5 Dec (inflow to 11 Dec); soil data is about 6 days behind.
     slug: '2026-12-13-the-sponge',
     date: '2026-12-13',
     dataSetId: '11-DEC-2026',
     author: 'Vladimir Bugay',
-    hidden: true,
     title: {
       en: 'The sponge: why the first rains of the season do not reach the dams',
       el: 'Το σφουγγάρι: γιατί οι πρώτες βροχές της περιόδου δεν φτάνουν στα φράγματα',
