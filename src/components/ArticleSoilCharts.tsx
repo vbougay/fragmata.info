@@ -39,7 +39,7 @@ export function TwoStormsChart() {
       sub: 'Τι έφερε κάθε 10 mm βροχής στα 18 κύρια φράγματα σε δύο καταιγίδες του περσινού χειμώνα. Ο Byron έπεσε σε έδαφος που μόλις είχε αρχίσει να υγραίνεται· η καταιγίδα του Μαρτίου σε έδαφος μουσκεμένο ως ένα μέτρο βάθος.',
       rows: [
         { label: 'Καταιγίδα Byron', when: '5–11 Δεκεμβρίου 2025', ground: 'έδαφος ακόμη ξερό' },
-        { label: 'Η καταιγίδα του Μαρτίου', when: '18–26 Μαρτίου 2026', ground: 'μουσκεμένο έδαφος' },
+        { label: 'Καταιγίδα Μαρτίου', when: '18–26 Μαρτίου 2026', ground: 'μουσκεμένο έδαφος' },
       ],
       unit: 'εκατ. κ.μ. ανά 10 mm', each: 'Κάθε τετράγωνο είναι περίπου 0.25 εκατ. κ.μ.',
     },
@@ -158,27 +158,68 @@ export function StormGlassesChart() {
 
 /* ================= 2c. The wetting front, day by day ================= */
 
+/**
+ * Soil water by depth, 0–100 cm, from ERA5-Land's three layer means. The model has no
+ * detail inside a layer, so the shape is ours: linear through the two thin top layers,
+ * then a front that fades smoothly from the 28 cm value to the soil below (`base`), its reach solved so
+ * that the 28–100 cm layer keeps the model's mean. Returns [cm, m³/m³] points.
+ */
+const DRY_SOIL = 0.157; // 28–100 cm before the first storms of 2025/26
+const DEEP_STEPS = 12;
+function soilProfile(sm0: number, sm7: number, sm28: number, base: number): [number, number][] {
+  const v28 = Math.max(Math.min(sm7, DRY_SOIL), sm7 + (sm7 - sm0) * 0.3);
+  const steps = Array.from({ length: DEEP_STEPS }, (_, k) => (k + 1) / DEEP_STEPS);
+  let deep: (u: number) => number;
+  const share = (sm28 - base) / (v28 - base);
+  if (v28 <= DRY_SOIL + 0.002) deep = () => sm28;                         // before the rains: nothing sinking
+  else if (v28 <= base + 0.002 || share >= 0.99) deep = u => v28 + 2 * (sm28 - v28) * u; // drying from the top
+  else {
+    const fade = (u: number, reach: number) => Math.exp(-((u / reach) ** 2));
+    let lo = 0.01, hi = 12;
+    for (let i = 0; i < 30; i++) {
+      const mid = (lo + hi) / 2;
+      let mean = 0;
+      for (let j = 0; j < 40; j++) mean += fade((j + 0.5) / 40, mid) / 40;
+      if (mean < share) lo = mid; else hi = mid;
+    }
+    deep = u => base + (v28 - base) * fade(u, lo);
+  }
+  return [[0, sm0], [3.5, sm0], [17.5, sm7], [28, v28], ...steps.map((u): [number, number] => [28 + 72 * u, deep(u)])];
+}
+const FRONT_PROFILES = (() => {
+  const { sm0, sm7, sm28 } = FRONT_2025_26;
+  let wetThrough = false, bottom = DRY_SOIL;
+  return sm0.map((v, i) => {
+    // Once the front has reached a metre, new rain sinks into wet soil, not dry.
+    const p = soilProfile(v, sm7[i], sm28[i], wetThrough ? Math.min(bottom, sm28[i]) : DRY_SOIL);
+    bottom = p[p.length - 1][1];
+    if (bottom > DRY_SOIL + 0.01 && bottom >= sm28[i] * 0.97) wetThrough = true;
+    return p;
+  });
+})();
+
 export function WettingFrontChart() {
   const { language } = useLanguage();
   const { show, hide, node } = useTip();
+  const gid = React.useId().replace(/[^a-zA-Z0-9]/g, '');
   const f = FRONT_2025_26;
   const N = f.sm0.length;
   const t = L({
     en: {
       title: 'Watch the water sink: last winter, day by day',
-      sub: 'The soil from the surface down to one metre, every day from October 2025 to April 2026; the bluer, the wetter. Rain on top, the dams’ weekly inflow underneath. The wet colour reaches the top layers within days of each storm but takes until January to get a metre down, and the dams only respond once it has.',
+      sub: 'The soil from the surface down to one metre, every day from October 2025 to April 2026; the bluer, the wetter. Rain on top, the dams’ weekly inflow underneath. The wet colour reaches the top layers within days of each storm but takes until February to get a metre down, and the dams’ inflow grows as it sinks.',
       rain: 'Rain, mm/day', inflow: 'Inflow to the main dams, mln. m³ per week', dry: 'dry', wet: 'wet', depth: 'depth',
       surface: 'surface', m1: '1 m',
     },
     el: {
       title: 'Δείτε το νερό να κατεβαίνει στο έδαφος: ο περσινός χειμώνας μέρα με τη μέρα',
-      sub: 'Το έδαφος από την επιφάνεια ως ένα μέτρο βάθος, κάθε μέρα από τον Οκτώβριο του 2025 ως τον Απρίλιο του 2026· όσο πιο μπλε, τόσο πιο υγρό. Πάνω η βροχή, κάτω η εβδομαδιαία εισροή στα φράγματα. Το υγρό χρώμα φτάνει στα πάνω στρώματα μέσα σε μέρες από κάθε καταιγίδα, αλλά χρειάζεται ως τον Ιανουάριο για να φτάσει ένα μέτρο κάτω, και τα φράγματα αντιδρούν μόνο τότε.',
+      sub: 'Το έδαφος από την επιφάνεια ως ένα μέτρο βάθος, κάθε μέρα από τον Οκτώβριο του 2025 ως τον Απρίλιο του 2026· όσο πιο μπλε, τόσο πιο υγρό. Πάνω η βροχή, κάτω η εβδομαδιαία εισροή στα φράγματα. Το υγρό χρώμα φτάνει στα πάνω στρώματα μέσα σε μέρες από κάθε καταιγίδα, αλλά χρειάζεται ως τον Φεβρουάριο για να φτάσει ένα μέτρο κάτω, και η εισροή στα φράγματα μεγαλώνει όσο κατεβαίνει.',
       rain: 'Βροχή, mm/ημέρα', inflow: 'Εισροή στα κύρια φράγματα, εκατ. κ.μ. την εβδομάδα', dry: 'ξερό', wet: 'υγρό', depth: 'βάθος',
       surface: 'επιφάνεια', m1: '1 m',
     },
     ru: {
       title: 'Как вода уходит вглубь: прошлая зима день за днём',
-      sub: 'Почва от поверхности до глубины одного метра, каждый день с октября 2025 по апрель 2026; чем синее, тем влажнее. Сверху — осадки, внизу — недельный приток в дамбы. Синий цвет доходит до верхних слоёв за несколько дней после каждого дождя, но до метра добирается только к январю — и только тогда откликаются дамбы.',
+      sub: 'Почва от поверхности до глубины одного метра, каждый день с октября 2025 по апрель 2026; чем синее, тем влажнее. Сверху — осадки, внизу — недельный приток в дамбы. Синий цвет доходит до верхних слоёв за несколько дней после каждого дождя, но до метра добирается только к февралю, и чем глубже он уходит, тем больше приток в дамбы.',
       rain: 'Осадки, мм/сутки', inflow: 'Приток в основные дамбы, млн. м³ в неделю', dry: 'сухо', wet: 'влажно', depth: 'глубина',
       surface: 'поверхность', m1: '1 м',
     },
@@ -191,16 +232,16 @@ export function WettingFrontChart() {
   const H = inT + inH + 30;
   const dx = (W - m.l - m.r) / N;
   const x = (i: number) => m.l + i * dx;
-  // Layer bands drawn to depth scale: 0–7, 7–28, 28–100 cm of the top metre.
-  const bands = [{ k: 'sm0', top: 0, h: 7 }, { k: 'sm7', top: 7, h: 21 }, { k: 'sm28', top: 28, h: 72 }] as const;
   const yDepth = (cm: number) => soilT + (cm / 100) * soilH;
-  // Sequential sand → blue by water content.
+  // Dry ochre earth → blue by water content, through a slate midpoint so the mix stays clean.
   const colour = (v: number) => {
-    const u = Math.max(0, Math.min(1, (v - 0.13) / (0.40 - 0.13)));
-    const from = [236, 222, 190], to = [28, 92, 190]; // dry sand → deep blue, no green on the way
-    const c = from.map((f0, k) => Math.round(f0 + (to[k] - f0) * u));
+    const u = Math.max(0, Math.min(1, (v - 0.165) / (0.38 - 0.165)));
+    const earth = [190, 156, 112], damp = [118, 134, 156], water = [28, 92, 190];
+    const [from, to, w] = u < 0.5 ? [earth, damp, u * 2] : [damp, water, u * 2 - 1];
+    const c = from.map((f0, k) => Math.round(f0 + (to[k] - f0) * w));
     return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
   };
+  const profiles = FRONT_PROFILES;
   const rMax = 40, iMax = Math.max(...f.weeklyInflow);
   const months = [0, 31, 61, 92, 123, 151, 182];
   const mIdx = [9, 10, 11, 0, 1, 2, 3];
@@ -208,23 +249,26 @@ export function WettingFrontChart() {
 
   return (
     <>
-      <ChartFrame name="soil-wetting-front" title={t.title} subtitle={t.sub} source={`${L(SOURCE, language)} ${L({ en: 'Island mean of six cells. Inflow: Cyprus Water Development Department bulletins, 18 main dams, interpolated between bulletins.', el: 'Μέσος όρος έξι κελιών. Εισροή: δελτία Τμήματος Αναπτύξεως Υδάτων, 18 κύρια φράγματα, με παρεμβολή μεταξύ δελτίων.', ru: 'Среднее по шести ячейкам. Приток: бюллетени Департамента водного развития, 18 основных дамб, с интерполяцией между бюллетенями.' }, language)}`} height={H}>
+      <ChartFrame name="soil-wetting-front" title={t.title} subtitle={t.sub} source={`${L(SOURCE, language)} ${L({ en: 'Island mean of six cells. The model gives one average per layer (0–7, 7–28 and 28–100 cm); how the water spreads within a layer is our interpolation. Inflow: Cyprus Water Development Department bulletins, 18 main dams, interpolated between bulletins.', el: 'Μέσος όρος έξι κελιών. Το μοντέλο δίνει έναν μέσο όρο ανά στρώμα (0–7, 7–28 και 28–100 cm)· η κατανομή του νερού μέσα σε κάθε στρώμα είναι δική μας παρεμβολή. Εισροή: δελτία Τμήματος Αναπτύξεως Υδάτων, 18 κύρια φράγματα, με παρεμβολή μεταξύ δελτίων.', ru: 'Среднее по шести ячейкам. Модель даёт одно среднее на слой (0–7, 7–28 и 28–100 см); распределение воды внутри слоя — наша интерполяция. Приток: бюллетени Департамента водного развития, 18 основных дамб, с интерполяцией между бюллетенями.' }, language)}`} height={H}>
         {/* rain */}
         <AxisText x={m.l} y={rainT - 8}>{t.rain}</AxisText>
         {f.rain.map((v, i) => v > 0.5 && (
           <rect key={i} x={x(i)} y={rainT + rainH - (Math.min(v, rMax) / rMax) * rainH} width={Math.max(1, dx - 0.5)} height={(Math.min(v, rMax) / rMax) * rainH} fill={ACCENT} opacity={0.55} />
         ))}
         {/* soil strip */}
-        {bands.map(b => (
-          <g key={b.k}>
-            {f[b.k].map((v, i) => (
-              <rect key={i} x={x(i)} y={yDepth(b.top)} width={dx + 0.6} height={(b.h / 100) * soilH + 0.5} fill={colour(v)} />
-            ))}
-          </g>
+        <defs>
+          {profiles.map((p, i) => (
+            <linearGradient key={i} id={`${gid}-${i}`} x1="0" y1="0" x2="0" y2="1">
+              {p.map(([cm, v]) => <stop key={cm} offset={cm / 100} stopColor={colour(v)} />)}
+            </linearGradient>
+          ))}
+        </defs>
+        {profiles.map((_, i) => (
+          <rect key={i} x={x(i)} y={soilT} width={dx + 0.6} height={soilH} fill={`url(#${gid}-${i})`} shapeRendering="crispEdges" />
         ))}
-        {[7, 28].map(cm => <line key={cm} x1={m.l} x2={W - m.r} y1={yDepth(cm)} y2={yDepth(cm)} stroke="white" strokeOpacity={0.5} strokeWidth={0.75} />)}
+        {[25, 50, 75].map(cm => <line key={cm} x1={m.l - 5} x2={m.l} y1={yDepth(cm)} y2={yDepth(cm)} stroke={MUTED} />)}
         <AxisText x={m.l - 8} y={yDepth(0) + 8} textAnchor="end">{t.surface}</AxisText>
-        <AxisText x={m.l - 8} y={yDepth(28) + 3} textAnchor="end">{language === 'ru' ? '28 см' : '28 cm'}</AxisText>
+        {[25, 50, 75].map(cm => <AxisText key={cm} x={m.l - 8} y={yDepth(cm) + 5} textAnchor="end">{cm} {language === 'ru' ? 'см' : 'cm'}</AxisText>)}
         <AxisText x={m.l - 8} y={yDepth(100)} textAnchor="end">{t.m1}</AxisText>
         {/* weekly inflow */}
         <AxisText x={m.l} y={inT - 6}>{t.inflow}</AxisText>

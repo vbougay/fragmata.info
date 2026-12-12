@@ -22,7 +22,7 @@ You can watch it happen day by day.
 
 {{chart:soil-front}}
 
-Each storm turns the top few centimetres blue within days. Getting the water a metre down took until January, and the dams' weekly inflow stayed flat until it got there.
+Each storm turns the top few centimetres blue within days. Getting the water a metre down took until February, and the dams' weekly inflow grew as it sank.
 
 ### Wet ground pays
 
